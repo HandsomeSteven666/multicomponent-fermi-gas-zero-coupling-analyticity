@@ -1,5 +1,7 @@
 # Zero-Coupling Analyticity of One-Dimensional Multicomponent Fermi Gases with Distinct Densities
 
+[Citable preprint on Zenodo (DOI: 10.5281/zenodo.24720675)](https://doi.org/10.5281/zenodo.24720675)
+
 **Xiuzhi Yang (杨修智)** · Research preprint, 1 December 2026
 
 - English: [PDF](analyticity-distinct-densities-en.pdf) · [LaTeX](analyticity-distinct-densities-en.tex)
