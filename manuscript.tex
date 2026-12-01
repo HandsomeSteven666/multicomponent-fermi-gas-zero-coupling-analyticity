@@ -1,0 +1,2301 @@
+
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK SC}[AutoFakeSlant=0.15]
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\setlength{\emergencystretch}{2em}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\contentsname}{目录}
+\usepackage{amsmath,amssymb,mathtools,bm,mathrsfs}
+\usepackage[margin=23mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,pdfauthor={Xiuzhi Yang},pdftitle={Zero-Coupling Analyticity of One-Dimensional Multicomponent Contact Fermi Gases: Working Draft}]{hyperref}
+\usepackage{microtype}
+\setcounter{tocdepth}{2}
+\title{一维多组分接触费米气体\\零耦合解析性的有限人口分类}
+\author{Xiuzhi Yang（杨修智）}
+\date{2026年12月1日\quad 修订工作稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+本文研究固定有限组分、固定正组分密度的一维接触费米气体在零耦合处的基态能量实解析性，采用标准热力学 Bethe--Fredholm 方程。对组分密度两两不同的情形，本文给出通过局部 Poisson 算子反射拼接吸引与排斥分支的论证。对含重复正密度的情形，本文保留由标量 Wiener--Hopf 分解、有限块消元和能量形状恒等式构成的候选证明；一般多平台的侧向留数比较与统一求和估计尚待补全。完整分类在本稿中不作为已证明定理。
+\end{abstract}
+\noindent\textbf{披露声明。} 使用了 ChatGPT 辅助推导，尚未经过同行评议。
+
+\noindent\textbf{关键词。} 一维费米气体；Bethe Ansatz；零耦合解析性；Wiener--Hopf 分解；Borel 求和。
+
+\tableofcontents
+\bigskip
+\section{命题、模型与证明范围}
+\label{sec:model}
+
+本文处理固定有限组分、固定非负人口密度下，一维接触相互作用费米气体基态能量在零耦合的实解析性。这里的模型由标准 Bethe--Fredholm 热力学方程确定。本文给出严格不等人口的解析拼接，并研究全部部分平衡人口非解析性的候选证明。后者尚未闭合。
+
+\paragraph*{手稿性质。}
+本文是本次推导形成的研究证明稿，尚未经过独立同行审稿。文中的新分块估计和分类论证均在正文展开，不作为现成文献定理引用。本文没有调用任何需按额外授权默认成立的近期 AI 数学定理。文献中的一般 Borel 识别假设也不作为前提。
+
+固定有限正整数，删去零人口分量，并按非增次序排列剩余人口。采用下列单位与记号：
+\begin{equation}
+ H=-\sum_{i=1}^{N}\partial_{x_i}^2
+   +2c\sum_{i<j}\delta(x_i-x_j),\qquad
+ p_1\ge\cdots\ge p_\kappa>0,\qquad
+ \beta=\frac1{2\pi}.
+ \label{eq:root-model}
+\end{equation}
+能量指热力学极限中单位长度的基态能量。吸引侧记为
+\(s=-c>0\)。定义簇人口、活跃标号及人口平台长度：
+\begin{align}
+ d_m&=p_m-p_{m+1},\qquad p_{\kappa+1}=0,\\
+ I&=\{m:d_m>0\}=\{m_1<\cdots<m_r\},\\
+ m_0&=0,\qquad l_a=m_a-m_{a-1},\qquad
+ v_a=p_{m_a}=\sum_{b\ge a}d_{m_b}.
+ \label{eq:root-active}
+\end{align}
+因此不同平台的人口严格递减。重复的正人口恰好对应至少一个平台长度大于一。
+
+\paragraph*{分类目标（一般情形尚未闭合）。}
+在上述固定有限组分模型中，固定人口能量在零耦合实解析，当且仅当所有正人口两两不同。全部人口为零时能量恒为零；只有一个正人口时能量为自由费米能量。对含重复正人口的情形，本文推导由能量确定的形状函数的候选首 Borel 跳跃。这一结论不要求先证明该部分平衡能量在零点光滑到任意阶。
+
+\subsection{吸引侧方程与自由端点}
+令
+\begin{equation}
+ P_t(x)=\frac{t}{\pi(t^2+x^2)},\qquad
+ \widehat P_t(\xi)=e^{-t|\xi|},\qquad
+ P=P_{s/2},\qquad C_l=\sum_{j=0}^{l-1}P^{2j},
+ \label{eq:root-poisson}
+\end{equation}
+其中零次幂表示恒等算子。吸引方程写成
+\begin{align}
+ \rho_m(k)+\sum_{j\in I}\int_{-Q_j}^{Q_j}
+ G_{mj,s}(k-k')\rho_j(k')\,dk'&=m\beta,\\
+ G_{mj,s}&=\sum_{\substack{1\le h\le\min(m,j)\\m+j-2h>0}}
+ P_{(m+j-2h)s/2},\\
+ d_m&=\int_{-Q_m}^{Q_m}\rho_m(k)\,dk.
+ \label{eq:root-attractive}
+\end{align}
+密度为物理解的非负根密度。相应能量为
+\begin{equation}
+ \mathcal E(s,d)=\sum_{m\in I}\int_{-Q_m}^{Q_m}
+ \left(mk^2-\frac{s^2m(m^2-1)}{12}\right)\rho_m(k)\,dk.
+ \label{eq:root-energy}
+\end{equation}
+这些方程的来源是任意自旋吸引费米气体的热力学 Bethe 方程；本文后续证明针对它们所确定的固定人口基态分支。
+
+记方程左端的自伴算子为 \(A\)，源向量为 \(a_m=m\beta\)。完整标号的全线 Fourier 符号满足
+\begin{equation}
+ M(q)=L(q)L(q)^{\mathsf T},\qquad
+ L(q)=(I-qJ)^{-1},\qquad 0\le q\le1,
+ \label{eq:root-coercivity}
+\end{equation}
+这里 \(J\) 为有限下移矩阵。因此全线符号及其活跃标号、区间压缩均有统一正下界，至少为四分之一。固定端点的逆算子存在；本文用到的空间微分、源配对和 Schur 互补均合法。
+
+非负密度和正核给出 \(0\le\rho_m\le m\beta\)。将方程在本区间积分，并以核的全线质量估计，得到
+\begin{equation}
+ \frac{\pi d_m}{m}\le Q_m\le
+ \frac\pi m\sum_{j\in I}\min(m,j)d_j.
+ \label{eq:root-endpoint-bounds}
+\end{equation}
+故固定正活跃人口的端点保持在紧区间内。沿任意趋零序列取端点子列极限。在共同的全线平方可积空间上，令区间投影为 \(\Pi_Q\)，并实现压缩算子为
+\begin{equation}
+ \mathfrak A_s=I-\Pi_Q+\Pi_QM_s\Pi_Q\ge\frac14I.
+ \label{eq:root-common-space}
+\end{equation}
+区间投影及泊松乘子均强收敛，统一强制性遂使逆算子强收敛。在共同紧支撑的源上，密度强收敛到零耦合压缩方程的解；其人口积分也随之收敛。这给出了移动区间所需的同一空间实现。
+
+在一个给定位置，设覆盖该位置的最大活跃标号为 \(m_*\)。极限矩阵的元素为标号的最小值，故其源 \(m\beta\) 的解仅在最大标号处等于 \(\beta\)，其余覆盖分量为零。因此
+\begin{equation}
+ d_m=\frac1\pi
+ \max\left(0,Q_m-\max_{j>m}Q_j\right).
+ \label{eq:root-free-numbers}
+\end{equation}
+上式中空的最大值取零。每个活跃人口严格为正，迫使活跃端点严格嵌套，并唯一确定极限：
+\begin{equation}
+ Q_{m_a}(s)\longrightarrow\bar Q_a=\pi v_a,
+ \qquad \bar Q_1>\cdots>\bar Q_r>0.
+ \label{eq:root-free-endpoints}
+\end{equation}
+后文全部间隔估计只在这一固定严格端点室的紧子集上使用。常数不要求在人口平台合并时保持统一。
+
+\subsection{精确有限块结构}
+对活跃标号，全线协方差可写为有限 Markov 创新表示
+\begin{equation}
+ Y_a=P^{l_a}Y_{a-1}+\eta_a,\qquad
+ \operatorname{Cov}(\eta_a)=C_{l_a}.
+ \label{eq:root-markov}
+\end{equation}
+这只是算子 Gram 分解的记号，不引入额外的概率假设。对前面区间的观测逐次作 Schur 消元，得到
+\begin{align}
+ \mathcal C_a&=C_{l_a}+P^{l_a}W_{a-1}P^{l_a},\\
+ S_a&=\chi_a\mathcal C_a\chi_a,\\
+ W_a&=\mathcal C_a-\mathcal C_a\chi_a S_a^{-1}
+                  \chi_a\mathcal C_a.
+ \label{eq:root-schur}
+\end{align}
+残余协方差的两个变量均支撑在当前区间之外。物理源满足更强的精确关系
+\begin{equation}
+ g_a=\beta\mathcal C_a1,\qquad h_a=\beta W_a1.
+ \label{eq:root-mean-covariance}
+\end{equation}
+证明是从零残余开始归纳，并使用 \(P1=1\) 与 \(C_l1=l\)。常数腿通过单零 Laplace 参数或物理有界均值理解，不把它当作平方可积向量。
+
+本问题的密度、常数人口测试源和区间都为偶对称。全部多块 Borel 估计可以限制在偶子空间。这样只需要余弦双曲源的内部矩，不需要另行假设一个奇源的 Borel 定理。
+
+
+\section{标量核的精确表示、统一重求和及首极点}
+\label{sec:scalar}
+
+本节给出后续有限块论证所需的标量输入。整数块长固定；各空间间距始终有正下界，参数在固定复邻域内变化。这里只处理反射偶子空间，因而测试源为双曲余弦及常数。若将偶函数等距地表示在半轴上，应使用归一化基向量及源
+\[
+ F_{e,t}=\frac{F_{+,t}+F_{-,t}}{\sqrt2},\qquad
+ v_{e,t}=\sqrt2\cosh(tx).
+\]
+相应中间源矩是下文余弦矩的两倍。不能省略这一归一化因子，也不需要另行假定奇源的估计。
+
+\subsection{核、因子与符号约定}
+
+令
+\begin{equation}
+ P_a(x)=\frac{a}{\pi(a^2+x^2)},\quad P_0=I,\qquad
+ C_{l,s}=\sum_{j=0}^{l-1}P_{js},\qquad
+ A_{l,s,Q}=\chi_Q C_{l,s}\chi_Q .
+ \label{sc:core}
+\end{equation}
+其中 \(l\) 为正整数，\(s>0\)，\(\chi_Q\) 是区间 \([-Q,Q]\) 的特征函数。定义物理坐标中的偶源矩
+\begin{equation}
+ K_l(t,u;s,Q)=
+ \left\langle\cosh(tx),A_{l,s,Q}^{-1}\cosh(ux)\right\rangle,
+ \quad B=\frac Qs,\quad r=2B.
+ \label{sc:moment}
+\end{equation}
+内积均为双线性配对；实参数时它与通常的实内积一致。常源归一化取为
+\begin{equation}
+ F_l=lA_{l,1,r/2}^{-1}1,\qquad
+ M_l(r)=\int_{-r/2}^{r/2}F_l(x)\,dx,\qquad
+ K_l(0,0;s,Q)=\frac{s}{l}M_l(r).
+ \label{sc:massnorm}
+\end{equation}
+全线傅里叶变换采用 \(e^{i\omega x}\)。维数为一的 Wiener--Hopf 因子满足
+\[
+ \widehat C_{l,1}(\omega)^{-1}
+ =G_{l,+}(\omega)G_{l,-}(\omega),\qquad
+ G_{l,-}(\omega)=G_{l,+}(-\omega).
+\]
+它分解的是核的逆，而不是核本身。写 \(g_l(\alpha)=G_{l,+}(i\alpha)\)，则 Gauss 乘法公式给出
+\begin{equation}
+ g_l(\alpha)=(2\pi)^{-(l-1)/2}
+ e^{-(l-1)z(\log z-1)}
+ \prod_{j=1}^{l-1}\Gamma(z+j/l),\qquad z=\frac{\alpha}{2\pi}.
+ \label{sc:gamma}
+\end{equation}
+空乘积取一。故 \(g_l(0)=l^{-1/2}\)，它在切去负实轴的平面没有零点，极点仅来自所列 Gamma 因子。在与负实轴保持正角距的闭扇区内，Stirling 公式给出
+\[
+ g_l(\alpha)=1+O(|\alpha|^{-1}),\qquad
+ g_l(\alpha)^{-1}=1+O(|\alpha|^{-1}).
+\]
+这同时控制小参数和无穷频率；不能将原点展开用到所有频率。
+
+记 \(\sigma=G_{l,-}/G_{l,+}\)，并将正虚轴右、左岸分别记为 \(R,L\)。取
+\begin{equation}
+ \Phi_l(y)=\frac{\sigma_R(iy)-\sigma_L(iy)}{2\pi i}
+ =\frac{\sin(y/2)\sin((l-1)y/2)}
+ {\pi\sin(ly/2)g_l(y)^2}.
+ \label{sc:phi}
+\end{equation}
+对 \(l\ge2\)，令
+\begin{equation}
+ a_l=\frac{l-1}{\pi},\quad \lambda_l=\frac{2\pi}{l},\quad
+ C_l^0=\frac{l\log l-(l-1)(1+\log(2\pi))}{\pi}.
+ \label{sc:constants}
+\end{equation}
+在 \(|y|<\lambda_l\) 内存在解析函数，使
+\begin{align}
+ \sqrt l\,g_l(y)
+ &=\exp\!\left[-\frac{a_l}{2}y\log y
+ -\frac{C_l^0+a_l\gamma_E}{2}y\right]A_g(y),
+ &A_g(0)&=1, \label{sc:germg}\\
+ \Phi_l(y)&=y e^{a_ly\log y}A_\Phi(y),
+ &A_\Phi(0)&=\frac{a_l}{2}.
+ \label{sc:germphi}
+\end{align}
+这里 \(A_g'(0)=0\)。当 \(l=1\) 时核为恒等算子，\(M_1(r)=r\)，下文极点项全部缺席。
+
+\subsection{精确源方程与两种不同的留数}
+
+将区间方程延零到全线，再用上下半平面投影，可得以下恒等式。其未缩放形式也见 Bajnok--Balog--Vona 的公式 (38)--(45)、(48)--(49)、(64)。\footnote{Z. Bajnok, J. Balog and I. Vona, \emph{The complete trans-series for conserved charges in integrable field theories}, \url{https://arxiv.org/html/2501.16435v2}. 此处仅采用精确 Fourier 投影与矩恒等式；其第 4.2 节的重求和假设不作为本节前提。} 对 \(\alpha=st\)，写
+\begin{equation}
+ d_\alpha=e^{-r\alpha}\sigma_{R/L}(i\alpha),\qquad
+ b_\alpha(x)=\frac1{\alpha-x}-\frac{d_\alpha}{\alpha+x}.
+ \label{sc:bsource}
+\end{equation}
+在指定侧向射线上定义
+\begin{equation}
+ (T_rf)(x)=\int_\Gamma
+ \frac{e^{-ry}\Phi_l(y)f(y)}{x+y}\,dy.
+ \label{sc:T}
+\end{equation}
+完整物理方程与删去离散核心极点的侧向方程分别为
+\begin{equation}
+ (I-T_r-P_r)X_\alpha=b_\alpha,\qquad
+ (I-T_r)X_\alpha^0=b_\alpha.
+ \label{sc:WH}
+\end{equation}
+这里的完整射线表示可以从实际解核验，而不只视为形式轮廓。先取固定 \(B>0\)、\(\operatorname{Re}\alpha>0\)，将区间解 \(f=A_{l,1,B}^{-1}\cosh(\alpha x)\) 延零。右外尾为
+\[
+ R_B(x)=\sum_{j=1}^{l-1}\int_{-B}^B
+ P_j(B+x-y)f(y)\,dy-\frac12e^{-\alpha(B+x)},\qquad x>0.
+\]
+因为 \(f\) 在紧区间平方可积，\(R_B\) 可积且具有可积导数。分部积分给出
+\[
+ |\widehat R_{B,+}(\omega)|
+ \le\frac{|R_B(0)|+\|R_B'\|_1}{|\omega|},
+ \qquad \operatorname{Im}\omega\ge0.
+\]
+投影所用的未知函数正是
+\[
+ X_\alpha(\omega)=
+ \frac{2e^{-\alpha B}G_{l,+}(\omega)
+ \widehat R_{B,+}(\omega)}{g_l(\alpha)}
+ +\frac{G_{l,+}(\omega)}{g_l(\alpha)(\alpha+i\omega)}.
+\]
+故它在上半平面为 \(O(|\omega|^{-1})\)，除去显式源极点即可全纯。在半径 \(R_N=(N+1/2)\lambda_l\) 的半圆上，所有核心极点均相距至少半个格长。两岸的 \(\sigma\) 可写为
+\[
+ \frac{1-e^{\mp\omega}}{1-e^{\mp l\omega}}
+ \frac1{G_{l,+}(\omega)^2},
+\]
+分别用于右、左半平面，因此在这些半圆上一致有界。投影积分再有一个 Cauchy 分母及 \(e^{2iB\omega}\)，大弧贡献为 \(O(R_N^{-1})\) 并趋零。固定非零源的原点小弧也趋零；其源极点和全部核心极点则按留数保留。这证明 \eqref{sc:WH} 的完整射线及极点表达属于实际解。零源由下文质量有限部处理，不把这个非零源小弧论证直接套到零源。
+
+源极点 \(x=\alpha\) 的留数为 \(-1\)。这一个连续源极点必须单独记账。若上下射线均由零指向无穷，则
+\begin{align}
+ [(T_--T_+)X_\alpha]_{\alpha}
+ &=-\frac{2\pi i e^{-r\alpha}\Phi_l(\alpha)}{x+\alpha},
+ \label{sc:sourcejump}\\
+ b_{\alpha,L}(x)-b_{\alpha,R}(x)
+ &=\frac{2\pi i e^{-r\alpha}\Phi_l(\alpha)}{x+\alpha}.
+ \label{sc:sourcebank}
+\end{align}
+因此它们在 \(I-T\) 的方程中恰好补偿。这是正实源跨越积分射线时的账本；在下面分离的外频率射线上，使用相应解析续接，若两条内部射线都在源之上便不产生该源留数。把这一补偿遗漏，或把两个源分母都写成同号，都会改变零源极限。
+
+离散核心极点是另一件事。Gamma 反射公式给出
+\begin{equation}
+ \sin(l\alpha/2)G_{l,-}^{R/L}(i\alpha)
+ =e^{\pm i(l-1)\alpha/2}
+ \frac{\sin(\alpha/2)}{g_l(\alpha)}.
+ \label{sc:reflection}
+\end{equation}
+上号对应右岸。故每条外 Poisson 腿的因子 \(\sin(l\alpha/2)\) 消掉负参数 Gamma 因子的全部正轴核心极点，也消掉在离散评价点出现的 \((\alpha-\lambda_j)^{-1}\) 共振。式 \eqref{sc:reflection} 不能代替式 \eqref{sc:sourcejump}：一个处理离散共振，另一个处理移动源极点。
+
+为明确完整方程的收敛范围，令 \(\lambda_j=2\pi j/l\)。两岸极点算子的系数可取为
+\begin{equation}
+ p_{j,R}=-i w_l(\lambda_j)^2(1-e^{-i\lambda_j}),\qquad
+ p_{j,L}=\overline{p_{j,R}},\qquad
+ w_l=(\sqrt l\,g_l)^{-1}.
+ \label{sc:poles}
+\end{equation}
+当 \(j\) 是 \(l\) 的倍数时系数为零，其余系数一致有界。于是
+\[
+ (P_rf)(x)=\sum_{j\ge1}
+ \frac{p_{j,R/L}q^j f(\lambda_j)}{x+\lambda_j},
+ \qquad q=e^{-\lambda_lr},
+\]
+在固定小 \(q\) 圆盘中由几何级数控制。这里把 \(q\) 暂视为独立变量只为精确求逆与留数记账；普通 Borel 结论在下文只对 \(P=0\) 的分支声明。
+
+\subsection{合并后的双线性矩及零参数}
+
+令 \(d\mu(y)=e^{-ry}\Phi_l(y)\,dy\)。四个源项必须先合并为
+\begin{align}
+ W_{\alpha\eta}^0
+ &=C_{\alpha\eta}
+ -\left\langle b_\eta,(I-T_r)^{-1}b_\alpha\right\rangle_\mu,
+ \label{sc:bilinear}\\
+ C_{\alpha\eta}
+ &=\frac{1-d_\alpha d_\eta}{\alpha+\eta}
+ +\frac{d_\eta-d_\alpha}{\alpha-\eta},
+ \label{sc:C}\\
+ K_l^0(t,u;s,Q)
+ &=\frac{s}{2}e^{(\alpha+\eta)B}
+ g_l(\alpha)g_l(\eta)W_{\alpha\eta}^0,
+ \qquad \eta=su.
+ \label{sc:physicalmoment}
+\end{align}
+配对中不取复共轭。式 \eqref{sc:bilinear} 由精确矩公式和 \(T_r\) 关于 \(d\mu\) 的双线性对称性得到。第二个分式是差商，\(\alpha=\eta\) 时可去；逐项估计四个未合并源会产生虚假的极点。
+
+一腿为零时
+\begin{equation}
+ b_0(y)=-\frac2y,\qquad
+ C_{0\eta}=\frac{2(1-d_\eta)}{\eta}.
+ \label{sc:onezero}
+\end{equation}
+在分离的源射线与积分射线上，\(|\alpha-y|\) 有 \(c(|\alpha|+|y|)\) 下界。由于 \(d\mu(y)=O(y)\,dy\)，固定另一腿时的一零极限是支配收敛极限。双零矩则使用 \eqref{sc:massnorm} 的质量有限部，不能当成绝对可积的双零外尾 Gram。
+
+自由极限的归一化为
+\begin{equation}
+ K_l^{(0)}(t,u)
+ =\frac1l\int_{-Q_0}^{Q_0}\cosh(tx)\cosh(ux)\,dx.
+ \label{sc:freeK}
+\end{equation}
+这既校验 \eqref{sc:physicalmoment} 的 \(s/2\)，也校验一零矩中的因子。
+
+\subsection{共同小参数与合法的宽扇区}
+
+取固定 \(Q_0>0\)，并置
+\begin{equation}
+ b=2Q_0,\quad B_0=C_l^0-a_l\log b,\qquad
+ Q=Q_0+\frac s2(a_l\log s+B_0+S).
+ \label{sc:canonical}
+\end{equation}
+\(S\) 属于固定复圆盘。由 \eqref{sc:germg} 可逐项而非形式地得到
+\begin{equation}
+ e^{Qt}g_l(st)=\frac{e^{Q_0t}}{\sqrt l}
+ \exp\!\left\{\frac{st}{2}
+ [S-a_l(\gamma_E+\log(bt))]\right\}A_g(st).
+ \label{sc:incoming}
+\end{equation}
+其倒数是出射因子 \(e^{-Qt}/g_l(st)\)。内部核同时满足
+\begin{equation}
+ e^{-2Qv}\Phi_l(sv)
+ =sv e^{-bv}e^{sv(a_l\log v-B_0-S)}A_\Phi(sv).
+ \label{sc:kernelcancel}
+\end{equation}
+两式中都没有 \(\log s\)。不同块的 \(a_l\) 不必相同：进入跨块比值时，端点差与两条 Gamma 腿分别抵消相应的对数。
+
+轮廓必须同时控制移动源和固定极点评价。取
+\[
+ 0<\delta<\gamma<\phi<\pi/2,\qquad
+ \delta<\theta<\pi/2,\qquad \theta+\gamma+2\varepsilon<\pi.
+\]
+外源频率位于负角射线或其固定闭楔形域，最高射线的角为 \(-\phi\)。内部频率分两片选取：
+\begin{align}
+ \arg v&=\theta,& -\delta&<\arg s<\pi-\theta-\varepsilon,
+ \label{sc:chart1}\\
+ \arg v&=-\gamma,& \gamma+\varepsilon&<\arg s<\pi+\delta.
+ \label{sc:chart2}
+\end{align}
+两片覆盖开角大于 \(\pi\) 的扇区。每片的 \(sv\) 都与正、负实轴保持正角距；\(st\) 避开 Gamma 负轴。故 \(t-v\)、\(t+v\) 和 \(\lambda_j+sv\) 都有统一角度下界。在重叠区旋转内部射线，既不穿过 \(\Phi_l\) 的正轴极点，也不穿过 \(-\lambda_j/s\) 或外源极点。两片定义因此是同一解析函数。单独使用一条正角内部射线覆盖整个宽扇区，会在 \(\arg s=\pi-\theta\) 遇到 \(\lambda_j+sv=0\)，不能这样做。
+
+\subsection{带权源空间与真实 Gevrey 余项}
+
+对每条外腿记 \(\nu_l(t)=\sin(lst/2)\)。宽扇区估计的对象是已经合并、反射化简的腿
+\begin{equation}
+ \mathcal B_t(v)=\frac1s\left[
+ \frac{\nu_l(t)e^{Qt}g_l(st)}{t-v}
+ -\frac{\nu_l(t)e^{-Qt}G_{l,-}^{R/L}(ist)}{t+v}
+ \right].
+ \label{sc:weightedleg}
+\end{equation}
+第二项先用 \eqref{sc:reflection}。两个分子均有显式 \(st\) 因子；裸 \(b_\alpha\) 不能直接宣称在整个宽扇区统一有界。
+
+同样的合并也用于显式矩项。若
+\[
+ E_t^+=\nu_l(t)e^{Qt}g_l(st),\qquad
+ E_t^-=\nu_l(t)e^{-Qt}G_{l,-}^{R/L}(ist),
+\]
+则带两条 sine 腿的 \(C_{\alpha\eta}\) 部分恰为
+\[
+ \frac12\left[
+ \frac{E_t^+E_u^+-E_t^-E_u^-}{t+u}
+ +\frac{E_t^+E_u^--E_t^-E_u^+}{t-u}
+ \right].
+\]
+这里每个 \(E^-\) 已经反射化简，第二个分子的反对称性显式消掉对角极点。因此对角处的统一界不依赖一个带 Gamma 极点的裸差商。
+
+选 \(Q_*>Q_0\)，并保留原点权
+\begin{equation}
+ w(t)=(1+|t|)^2(1+|\log|t||),\qquad
+ \|f\|_{X_t}=\sup_v(|v|+|t|)|f(v)|.
+ \label{sc:weights}
+\end{equation}
+在固定严格空间间距所允许的指数权下，完整 Gamma 因子给出
+\begin{equation}
+ \|\mathcal B_t\|_{X_t}
+ \le C|t|e^{Q_*\operatorname{Re}t}.
+ \label{sc:sourcebound}
+\end{equation}
+这里实际源的分子先反射化简，在小外频率处显式含 \(st\)，其余因子一致有界；不可把实际源替换成任意满足带对数权的抽象源。大外频率处可以先用较小指数权 \(Q_{**}\in(Q_0,Q_*)\)，再用固定指数余量吸收多项式和对数。配对新生的原点对数归入输出范数，而不是重复归入两条输入腿。
+缩放后的连续算子为
+\begin{equation}
+ (\mathcal T_s f)(t)
+ =s\int_\Gamma
+ \frac{e^{-bv}v e^{sv(a_l\log v-B_0-S)}
+ A_\Phi(sv)f(v)}{t+v}\,dv.
+ \label{sc:scaledT}
+\end{equation}
+角度下界及
+\[
+ \frac{(|t|+|u|)|v|}
+ {(|t|+|v|)(|u|+|v|)}\le1
+\]
+证明 \(\|\mathcal T_s\|_{X_u\to X_u}\le C|s|\)，包括 \(u=0\)。解由真正收敛的 Neumann 级数得到。
+
+为陈述连续矩泛函，置
+\begin{equation}
+ J_l(t)=\nu_l(t)K_l^0(0,t),\qquad
+ L_l(t,u)=\nu_l(t)\nu_l(u)K_l^0(t,u).
+ \label{sc:JL}
+\end{equation}
+合并差商后，双线性积分的最坏原点主控是
+\[
+ \int_0^1\frac{v\,dv}{(v+|t|)(v+|u|)}
+ \le C\bigl(1+|\log(|t|+|u|)|\bigr).
+\]
+因此
+\begin{align}
+ |J_l(t)|&\le C|s|\,|t|w(t)e^{Q_*\operatorname{Re}t},
+ \label{sc:Jbound}\\
+ |L_l(t,u)|&\le C|s|^2|tu|w(t)w(u)
+ e^{Q_*\operatorname{Re}(t+u)}.
+ \label{sc:Lbound}
+\end{align}
+指数间距只能吸收无穷频率的增长；它不能吸收零频率的对数。式 \eqref{sc:weights} 正是为此保留。
+
+下面将这些界提升为真实的任意阶余项。令 \(W\) 为出现的所有 Laplace 变量模长之和；外参数的指数加权上确界也包含在同一估计中。近区 \(|s|W<\rho\)，其中 \(\rho<\lambda_l\) 固定，所有解析因子在共同圆盘展开。指数的第 \(k\) 项至多增加 \(W^k(1+|\log W|)^k/k!\)。对任意固定小 \(\eta>0\)，
+\begin{equation}
+ \frac{|\log W|^k}{k!}
+ \le\eta^{-k}(W^\eta+W^{-\eta}).
+ \label{sc:logestimate}
+\end{equation}
+结合 Cauchy 系数界与剩余的 \(e^{-cW}\)，各总阶 \(N\) 的积分至多为 \(CA^N\Gamma(N+d+\eta)\)，固定的 \(d\) 可吸收入 \(A^N N!\)。同样的估计作用于 Taylor 余项，而不只作用于系数。近区指数余项中的 \(|s|W|\log W|\) 由减半的指数衰减控制。远区 \(|s|W\ge\rho\) 使用完整 Gamma 因子及严格间距，得到 \(e^{-c/|s|}\)；减去的有限阶多项式也用 \(|s|W\ge\rho\) 转为相同阶的余项界。故上述各 Banach 空间中的实际函数满足
+\begin{equation}
+ \left\|F(s)-\sum_{j=0}^{N-1}F_js^j\right\|
+ \le CA^N N!|s|^N.
+ \label{sc:gevrey}
+\end{equation}
+常数对固定复参数邻域、两片轮廓及外频率统一。特别地，\(J_l/s\)、\(L_l/s^2\) 与 \(\mathcal T_s/s\) 都具有这种统一性质。这比仅证明实轴上的阶估计更强。
+
+\subsection{常源有限部与普通 Borel 识别}
+
+质量的双零极限可直接控制，不必通过形式递推定义。令 \(u(x)=(I-T_r)^{-1}(1/x)\)，\(\mathcal U_s(v)=s u(sv)\)，并设
+\begin{equation}
+ f_s(v)=e^{-bv}e^{sv(a_l\log v-B_0-S)}A_\Phi(sv),\qquad
+ (\mathcal K_s f)(t)=\int_\Gamma\frac{v f_s(v)f(v)}{t+v}\,dv.
+ \label{sc:masskernel}
+\end{equation}
+于是 \(\mathcal T_s=s\mathcal K_s\)。定义
+\begin{equation}
+ L_s=\mathcal K_s(1/v),\qquad
+ H_s=\mathcal U_s-1/v-sL_s
+ =(I-s\mathcal K_s)^{-1}s^2\mathcal K_sL_s.
+ \label{sc:Hmass}
+\end{equation}
+在原点取权 \(1+|\log|v||\)、在无穷取权 \(|v|^{-1}\) 的空间 \(Y\) 中，\(L_s\) 一致有界。算子 \(\mathcal K_s\) 把 \(Y\) 连续映入在原点有界、在无穷为 \(O(|v|^{-1})\) 的空间 \(Z\)。具体可取
+\[
+ \ell(r)=\frac{1+|\log r|\mathbf1_{(0,1]}(r)}{1+r},\qquad
+ \|f\|_Y=\sup_v\frac{|f(v)|}{\ell(|v|)},\qquad
+ \|f\|_Z=\sup_v(1+|v|)|f(v)|.
+\]
+后一个空间要求在原点连续。所需界直接来自
+\[
+ |\mathcal K_sf(t)|\le C\|f\|_Y
+ \int_0^\infty\frac{v e^{-cv}\ell(v)}{|t|+v}\,dv
+ \le\frac{C\|f\|_Y}{1+|t|}.
+\]
+原点极限由同一可积主控得到。故 \(H_s\in Z\)，\(H_s(0)=O(s^2)\)，端点评价是连续泛函。式 \eqref{sc:gevrey} 同样在这两个空间成立。
+
+有限部的归一化可从外尾直接校验。设 \(\beta>0\)，物理常源为 \(l\beta\)，外部余均值为 \(h\)。这里用到的半轴恒等式可以直接证明：若 \(C_{l,s}^{-1}=I-R_l\)，则外部条件协方差的逆是 \(\chi_E C_{l,s}^{-1}\chi_E\)。其对角半轴块记作 \(B_+\)，上下因子分解及指数函数的单边卷积给出
+\[
+ \left\langle e^{-tx},B_+^{-1}e^{-ux}\right\rangle_{[0,\infty)}
+ =\frac1{(t+u)g_l(st)g_l(su)}.
+\]
+两半轴之间的 Hankel 块有 Laplace 密度 \(\tau_l(y)=g_l(y)^2\Phi_l(y)\)。将上式代入其 Neumann 级数，完整物理偶通道产生 \((I-T_r-P_r)^{-1}\)，记 \(u_{\mathrm{phys}}=(I-T_r-P_r)^{-1}(1/x)\)；删去离散极点的辅助解仍记为 \(u\)。最后取一条常数腿；由于 \(\Phi_l(y)=O(y)\)，该一零极限可支配收敛。于是
+\begin{equation}
+ \int_Q^\infty e^{-tx}h(x)\,dx
+ =\frac{l\beta s e^{-Qt}}{\sqrt l\,g_l(st)}u_{\mathrm{phys}}(st).
+ \label{sc:tailmass}
+\end{equation}
+又因 \(C_{l,s}1=l\)，
+\begin{equation}
+ l\beta sM_l(r)=2Ql\beta
+ +2\int_Q^\infty(l\beta-h(x))\,dx.
+ \label{sc:massconservation}
+\end{equation}
+式 \eqref{sc:massconservation} 仅用于物理解。辅助质量直接由单零双线性矩得到：若 \(\eta=s\tau\)，则
+\[
+ K_l^0(0,\tau;s,Q)
+ =-\frac{s e^{\eta B}g_l(\eta)}{\sqrt l}
+ [u(-\eta)+d_\eta u(\eta)].
+\]
+这是将 \eqref{sc:onezero} 与 \(u=(I-T_r)^{-1}(1/x)\) 代入 \eqref{sc:bilinear} 后的 resolvent 恒等式。写
+\(u(x)=x^{-1}-(a_l/2)\log x+c_r+o(1)\)。上侧取 \(\log(-\eta)=\log\eta+i\pi\)，而
+\[
+ d_\eta=1+a_l\eta\log\eta+
+       (C_l^0+a_l\gamma_E+i\pi a_l/2-r)\eta+o(\eta).
+\]
+在括号中两类对数项和虚常数相消，下侧取共轭支路。结合
+\eqref{sc:massnorm} 即有 \(M_l^0(r)=r-C_l^0-a_l\gamma_E-2c_r\)。由
+\[
+ L_0(v)=-\frac{a_l}{2}\log v
+ -\frac{a_l}{2}(\gamma_E+\log b)+o(1)
+\]
+和 \eqref{sc:germg} 得到精确的规范化公式
+\begin{equation}
+ \boxed{\quad
+ M_l^0(r)-\frac bs
+ =S-2\int_\Gamma\frac{f_s(v)-f_0(v)}v\,dv
+ -\frac{2H_s(0)}s,\qquad
+ f_0(v)=\frac{a_l}{2}e^{-bv}.
+ \quad}
+ \label{sc:massfinitepart}
+\end{equation}
+第一个积分在原点由 \(O(sv(1+|\log v|))\) 控制；最后一项来自 \(H_s=s^2\widetilde H_s\) 的真实 Banach 空间因子。两项均为 \(O(s)\)，均满足普通幂的统一 Gevrey 余项。因此
+\begin{equation}
+ M_l(r)=r+a_l\log r-C_l^0
+ +O\!\left(\frac{\log r}{r}\right),
+ \qquad r\longrightarrow+\infty.
+ \label{sc:massasymptotic}
+\end{equation}
+这里完整物理解与连续侧向解的差由离散极点方程控制，是指数小量；它们的真实代数渐近相同。
+
+为把实际函数与普通 Borel 和对应，使用如下标准形式的 Watson--Nevanlinna 引理：若 Banach 值函数在包含一个闭合、开角为 \(\pi\) 的方向弧的扇区全纯，并在该闭弧满足 \eqref{sc:gevrey} 的统一余项界，则其级数在该弧的中心方向可作一阶 Borel--Laplace 求和，所得和就是原函数。Banach 值版本由同一有界轮廓积分证明。这里上扇区包含闭弧 \([0,\pi]\)，下扇区包含 \([-\pi,0]\)，故直接得到的求和方向分别是 \(\pi/2\) 和 \(-\pi/2\)。两片轮廓的拼合及 \eqref{sc:gevrey} 核实了这些假设。这个标准形式可见 Nikolaev 附录 A.1.3、A.2.3；有限维隐函数版本见其定理 1.1 及推论 1.4。\footnote{N. Nikolaev, \emph{Gevrey asymptotic implicit function theorem}, Enseign. Math. 70 (2024), 251--282, DOI \url{https://doi.org/10.4171/LEM/1061}; 原文 \url{https://ems.press/content/serial-article-files/47662?nt=1}. 应使用闭方向弧上的统一余项条件；逐个方向的形式级数不是该定理的充分假设。}
+
+下文比较的是这两个扇区 Borel 和解析延拓到正实邻域后的差；不据此额外宣称已构造 Borel 变换沿正实轴两岸的完整无穷射线边值。对非解析反证，这个较窄结论足够：若共同形式级数收敛，则两个中心方向的 Borel 和都等于同一收敛解析芽，其解析延拓差必为零。
+
+为使后续小算子与隐函数操作可直接检查，采用正规 Borel 变换
+\[
+ \widehat f(\xi)=\sum_{n\ge1}\frac{f_n\xi^{n-1}}{(n-1)!},\qquad
+ f(s)=f_0+\int e^{-\xi/s}\widehat f(\xi)\,d\xi.
+\]
+在共同星形方向域上设
+\begin{equation}
+ \|\varphi\|_B=\sup_\xi
+ e^{-B|\xi|}(1+B|\xi|)^2\|\varphi(\xi)\|,
+ \qquad
+ \|f\|_{\mathcal A}=\|f_0\|+\frac4B\|\widehat f\|_B.
+ \label{sc:borelnorm}
+\end{equation}
+沿线段卷积满足
+\begin{equation}
+ \|\varphi*\psi\|_B\le\frac4B\|\varphi\|_B\|\psi\|_B,
+ \qquad \|s\|_{\mathcal A}\le\frac{16}{eB}.
+ \label{sc:convolution}
+\end{equation}
+其证明使用 \((1+x+y)^2\le2((1+x)^2+(1+y)^2)\) 后积分；对矩阵和算子值函数也适用。因此此带单位范数次乘，显式 \(s\) 或 \(s^2\) 因子产生真正小量。对 \(S-S_0+sE(s,S)=0\)，在固定 \(S\) 圆盘内用 Cauchy 估计控制 \(E\) 的 Taylor 系数，增大 \(B\) 即使映射 \(S\mapsto S_0-sE(s,S)\) 成为压缩。其 Laplace 和满足实际方程，并由局部唯一性与实际解一致。这给出了本论证所用的局部 Borel 隐函数操作，而非对一条未证重求和假设的调用。
+
+\subsection{第一核心极点与可用的统一范围}
+
+由 \eqref{sc:phi} 及 Gamma 反射式，首极点的正强度为
+\begin{equation}
+ R_{\Phi,l}=\lim_{y\uparrow\lambda_l}
+ (\lambda_l-y)\Phi_l(y)
+ =\frac{2\pi l^{-2+2/l}e^{-2+2/l}}
+ {\Gamma(1-1/l)^2}>0.
+ \label{sc:firstR}
+\end{equation}
+上下扇区的连续轮廓解解析延拓到正实邻域后，其轮廓差是一个首阶秩一算子。令 \(q=e^{-\lambda_lr}\)，以上扇区延拓减下扇区延拓为差的方向，\(\delta p=2\pi iR_{\Phi,l}\)。在 \eqref{sc:bilinear} 中使用精确 resolvent 差公式，得到
+\begin{equation}
+ \Delta K_l^0(t,u)
+ =-\frac{s\delta p}{2}q\,
+ [e^{Qt}g_l(st)X_{st}^0(\lambda_l)]
+ [e^{Qu}g_l(su)X_{su}^0(\lambda_l)]
+ +O(sq^2).
+ \label{sc:rank}
+\end{equation}
+省略项还可含更高正作用量的核心极点。式中负号也可由完整物理矩两岸相同而核对：连续矩之差必须是离散修正之差的相反数。对固定外频率及上述带间距的主控，
+\[
+ e^{Qt}g_l(st)X_{st}^0(\lambda_l)
+ =-\frac{2\cosh(Q_0t)}{\sqrt l\,\lambda_l}+O(s).
+\]
+因而
+\begin{align}
+ \Delta K_l^0(t,u)
+ &=-\frac{4\pi i sR_{\Phi,l}}{l\lambda_l^2}
+ q\cosh(Q_0t)\cosh(Q_0u)[1+O(s)],
+ \label{sc:Kjump}\\
+ \Delta M_l^0(r)
+ &=-\frac{4\pi iR_{\Phi,l}}{\lambda_l^2}q[1+O(s)].
+ \label{sc:Mjump}
+\end{align}
+后一式使用质量有限部，而非未控制的双零积分。式 \eqref{sc:Kjump} 的相对余项用于固定外频率；对全部频率统一的是带权加性余项，不是无权的相对误差。附一条 sine 腿的矩差为 \(O(s^2q)\)，附两条的矩差为 \(O(s^3q)\)，在 \eqref{sc:Jbound}--\eqref{sc:Lbound} 的带间距范数内成立。先提取 \(q\) 再对固定 \(S\) 复圆盘使用 Cauchy 估计，可保留这些阶；物理端点导数的正确尺度是 \(s\partial_Q=2\partial_S\)。
+
+最后区分三个不能互换的陈述。连续分支 \(P=0\) 在本节的空间中是真正普通 Gevrey/Borel 函数。完整分支在小的独立极点参数内有一致有界的全纯依赖，并在正实轴附近代入物理指数后与连续分支具有相同 jets。但它一般不是未加空间间距的强核范数中的联合 Borel 族：典型离散尾
+\[
+ \frac{s q}{(\lambda_l+st)(\lambda_l+su)}
+\]
+在 \(\sup_{t,u}(|t|+|u|)|\cdot|\) 中只有 \(O(q)\)，在 \(\sup_{t,u}|\cdot|\) 中才是 \(O(sq)\)。同时，物理指数只能在使其小的方向代入，不能把完整物理解宣称延续到整个开角大于 \(\pi\) 的扇区。上述区分足以识别物理 jets、证明连续分支的普通 Borel 性，并取得真实首极点差。
+
+\section{标量核心的外部尾矩与合并传播}
+\label{sec:scalar-tail-transfer}
+
+本节建立有限分块消元所需的标量传播接口。所有估计均在端点严格有序的紧集上进行，端点之间保留固定正间隔；常数可以依赖块数、各块大小、间隔下界和所选射线角度。规范化端点的余参数取固定复邻域。除另有说明外，普通 Gevrey 与 Borel 结论只针对不含离散极点项的零扇区。恢复离散极点后，只使用实际算子的有界解析性、物理解的全有限阶匹配以及弱范数中的首跳跃估计。
+
+\subsection{归一化、外部逆与半直线矩}
+
+令泊松算子、标量核心及其条件外部协方差为
+\begin{align}
+ (P_a f)(x)&=\int_{\mathbb R}\frac{a f(y)}{\pi(a^2+(x-y)^2)}\,dy,
+ &P_0&=I,\\
+ C_l&=\sum_{j=0}^{l-1}P_{js},
+ &I_Q&=[-Q,Q],\\
+ A_l&=\chi_Q C_l\chi_Q,
+ &W_l&=C_l-C_l\chi_Q A_l^{-1}\chi_Q C_l.
+ \label{eq:tr-core}
+\end{align}
+先取实参数正值。外部逆的 Schur 恒等式为
+\begin{equation}
+ W_l=\chi_{Q}^{\perp}W_l\chi_Q^{\perp},
+ \qquad
+ \chi_Q^{\perp}=I-\chi_Q,
+ \qquad
+ (W_l|_{I_Q^c})^{-1}=\chi_Q^{\perp}C_l^{-1}\chi_Q^{\perp}.
+ \label{eq:tr-exterior-inverse}
+\end{equation}
+以下各逆均限制在相应支撑空间上。实参数时星号表示伴随；复延拓后按同一核的转置理解，双线性配对中不再引入参数的复共轭。
+
+写成全线 Fourier 乘子，有
+\begin{equation}
+ C_l^{-1}=I-R_l,
+ \qquad
+ \widehat R_l(\omega)=r_l(s|\omega|),
+ \qquad
+ r_l(z)=\frac{e^{-z}-e^{-lz}}{1-e^{-lz}}.
+ \label{eq:tr-r-symbol}
+\end{equation}
+采用如下未归一化的 Wiener--Hopf 因子：
+\begin{align}
+ g_l(z)
+ &=\frac{\Gamma(1+lz/(2\pi))}{\sqrt l\,\Gamma(1+z/(2\pi))}
+ \exp\!\left\{-\frac{(l-1)z}{2\pi}
+ \left(\log\frac{z}{2\pi}-1\right)
+ -\frac{lz}{2\pi}\log l\right\},\\
+ g_l(z)&=G_{l,+}(iz),
+ \qquad g_l(0)=l^{-1/2},
+ \qquad
+ \widehat{C_l^{-1}}(\omega)
+ =G_{l,+}(s\omega)G_{l,-}(s\omega).
+ \label{eq:tr-g-factor}
+\end{align}
+对数先取正轴附近的分支，再沿指定扇区延拓。两个半平面因子按通常的反射关系确定。块大小为一时，因子恒等于一，下面的交叉密度恒等于零；因此这一情形也包含在不涉及首极点的公式中。
+
+把两个外部半直线写成相对于当前端点的正坐标，得到
+\begin{equation}
+ W_l^{-1}=
+ \begin{pmatrix}
+ \mathsf B_+&-H_Q\\-H_Q&\mathsf B_+
+ \end{pmatrix},
+ \qquad
+ \mathsf B_+=I-R_{l,+},
+ \qquad
+ H_Q(x,y)=R_l(2Q+x+y).
+ \label{eq:tr-halfline-blocks}
+\end{equation}
+以下指数测试函数以及其精确半直线矩为
+\begin{equation}
+ E_t(x)=e^{-tx},
+ \qquad
+ \langle E_t,\mathsf B_+^{-1}E_u\rangle
+ =\frac{1}{(t+u)g_l(st)g_l(su)}.
+ \label{eq:tr-halfline-gram}
+\end{equation}
+为核对归一化，取 Fourier 变换约定为正号指数。正半直线 Toeplitz 分解及其逆给出
+\begin{equation}\label{eq:auto-1}
+ \mathsf B_+=T(G_{l,-}(s\,\cdot))T(G_{l,+}(s\,\cdot)),
+ \qquad
+ \mathsf B_+^{-1}=T(G_{l,+}^{-1}(s\,\cdot))T(G_{l,-}^{-1}(s\,\cdot)).
+\end{equation}
+反因果因子把指数测试函数乘以相应因子的倒数。把另一个因子移到双线性配对的另一侧，再积分指数函数，即得式\eqref{eq:tr-halfline-gram}。
+
+交叉半直线核的连续 Laplace 密度及其穿衣后的密度是
+\begin{align}
+ \tau_R(z)&=
+ \frac{\sin(z/2)\sin((l-1)z/2)}{\pi\sin(lz/2)},\\
+ \Phi_l(z)&=\frac{\tau_R(z)}{g_l(z)^2}.
+ \label{eq:tr-phi}
+\end{align}
+积分射线的变形必须连同所穿过的离散留数一起保留，不能把穿过实轴极点的普通积分当作实际尾核。为固定这一处方，记
+\begin{align}
+ \mathcal N_l&=\{n\ge1:l\nmid n\},
+ &\lambda_n&=\frac{2\pi n}{l},
+ &\rho_{l,n}&=\frac{e^{-i\lambda_n}-1}{l},\\
+ R_{l,n}^{\Phi}
+ &=\frac{2\sin^2(\pi n/l)}{\pi l\,g_l(\lambda_n)^2},
+ &p_{l,n}^{\uparrow}&=\frac{i\rho_{l,n}}{g_l(\lambda_n)^2},
+ &p_{l,n}^{\downarrow}&=\overline{p_{l,n}^{\uparrow}}.
+ \label{eq:tr-physical-poles}
+\end{align}
+它们由原始实 Fourier 轮廓的两侧变形确定。一般块大小下，离散系数含有实部；只有特殊情形可以把它简化成纯虚的半留数。实际两侧补偿项为
+\begin{equation}
+ (P_r^{\uparrow,\downarrow}f)(x)
+ =\sum_{n\in\mathcal N_l}
+ p_{l,n}^{\uparrow,\downarrow}e^{-\lambda_n r}
+ \frac{f(\lambda_n)}{x+\lambda_n}.
+ \label{eq:tr-physical-pole-operator}
+\end{equation}
+完整尾核的物理识别还可直接从乘子验证，而不依赖形式留数级数。先将乘子中的变量向右平移一个正数。此时第一象限没有极点，Fourier 轮廓可旋至虚轴。平移量趋零后，其虚部的分布边值为
+\begin{equation}
+ -\frac1\pi\operatorname{Im}r_l(\epsilon+iy)
+ \longrightarrow\operatorname{PV}\tau_R(y)
+ +\sum_{n\in\mathcal N_l}\frac{\sin\lambda_n}{l}
+ \delta(y-\lambda_n).
+ \label{eq:tr-tail-boundary-value}
+\end{equation}
+因此上侧射线上的完整实核具有精确表示
+\begin{equation}
+ R_l(x)=\int_{\Gamma^{\uparrow}}
+ e^{-xv}\tau_R(sv)\,dv
+ +\frac1s\sum_{n\in\mathcal N_l}
+ i\rho_{l,n}e^{-\lambda_n x/s},
+ \qquad x>0.
+ \label{eq:tr-exact-tail}
+\end{equation}
+下侧表示取对应的共轭补偿系数。为检查无穷弧线，取无量纲半径位于相邻核心极点中点；在从正轴到固定右半平面射线的这些大弧上，正弦比一致有界，而尾指数在固定正空间间隔下指数衰减。原点小弧因密度的一阶零点而消失，各极点的小弧给出式\eqref{eq:tr-physical-poles}的半留数。离散尾级数绝对指数收敛。对正平移乘子的旋线先在固定平移量下完成，再用每个周期上的主值与点质量分解取极限；周期块的加权一阶测试函数范数可求和，故不存在遗留的无穷尾项。
+
+定义零扇区算子及其奇偶 resolvent 为
+\begin{align}
+ (T_r f)(x)
+ &=\int_{\Gamma}\frac{e^{-ry}\Phi_l(y)f(y)}{x+y}\,dy,
+ &r&=\frac{2Q}{s},\\
+ V_\epsilon(\alpha,\eta;r)
+ &=(I-\epsilon T_r)^{-1}
+ \left[\frac{1}{\,\cdot+\eta}\right](\alpha),
+ &\epsilon&\in\{+1,-1\}.
+ \label{eq:tr-V}
+\end{align}
+这一定义首先指零扇区的实际射线 resolvent。实际物理对象把其中的算子替换为连续算子与式\eqref{eq:tr-physical-pole-operator}之和。以下尾矩公式对完整表示成立；令所有离散极点参数为零时，同一公式定义其零扇区辅助核。只有代入物理指数参数后，才将它等同于原始 Fredholm 方程的条件协方差。两个奇偶通道的未平移指数测试矩为
+\begin{equation}
+ K_\epsilon(t,u)
+ =\frac{s e^{-Q(t+u)}}{g_l(st)g_l(su)}
+ V_\epsilon(st,su;r).
+ \label{eq:tr-tail-gram}
+\end{equation}
+它由式\eqref{eq:tr-halfline-gram}的 Neumann 展开直接得到；每次交叉传播恰好产生式\eqref{eq:tr-phi}。若改用以端点为原点的指数测试函数，则删去两个端点指数。
+
+定义穿衣后的同侧和异侧矩
+\begin{align}
+ Z_R(v,t)&=\frac{s}{2}
+ \bigl[V_+(sv,st;r)+V_-(sv,st;r)\bigr],\\
+ Z_L(v,t)&=\frac{s}{2}
+ \bigl[V_+(sv,st;r)-V_-(sv,st;r)\bigr].
+ \label{eq:tr-Z}
+\end{align}
+对于右侧指数源，若其外部解记作两个半直线分量，则
+\begin{equation}
+ g_l(sv)g_l(st)\langle E_v,\psi_+\rangle=Z_R(v,t),
+ \qquad
+ g_l(sv)g_l(st)\langle E_v,\psi_-\rangle=Z_L(v,t).
+ \label{eq:tr-Z-meaning}
+\end{equation}
+
+\subsection{传播核的精确合并与表观极点抵消}
+
+设上一块外区端点为另一严格较大的正数，并定义传播算子
+\begin{align}
+ E_L&=1_{\{|x|>L\}},
+ &U&=P_{ls/2}E_L,\\
+ N_l&=I-C_l\chi_Q A_l^{-1}\chi_Q=W_lC_l^{-1},
+ &B&=N_lU,\\
+ B^*&=E_LD_lW_l,
+ &D_l&=P_{ls/2}C_l^{-1}.
+ \label{eq:tr-transfer-def}
+\end{align}
+同侧半直线的基本传播公式是
+\begin{equation}
+ F_l(t;x)=e^{-ilst/2}e^{-tx}
+ -\frac{1}{\pi g_l(st)}\int_{\Gamma_u}
+ e^{-ux}\frac{\sin(lsu/2)g_l(su)}{u-t}\,du.
+ \label{eq:tr-basic-transfer}
+\end{equation}
+此处积分射线位于源参数射线上方。应用于固定正空间间隔时，取足够小的小参数，使正弦的指数增长被尾指数严格吸收。其直接验证使用
+\begin{equation}\label{eq:auto-2}
+ \widehat{\mathsf B_+^{-1}E_t}(\omega)
+ =\frac{1}{G_{l,+}(s\omega)g_l(st)(t-i\omega)}.
+\end{equation}
+乘以全线传播乘子后，在逆 Fourier 变换中向下闭合，源极点给出式\eqref{eq:tr-basic-transfer}的直接项，两支路之差给出带正弦的积分项。若积分射线位于源参数下方，穿越源极点所产生的留数使直接相位改为正号：
+\begin{equation}
+ e^{-ilst/2}+2i\sin(lst/2)=e^{+ilst/2}.
+ \label{eq:tr-phase-flip}
+\end{equation}
+块大小为一时，这正是泊松核对半直线指数函数的精确积分公式。
+
+全线传播算子的非局部密度为
+\begin{equation}\label{eq:auto-3}
+ \widehat D_l(\omega)
+ =e^{-s|\omega|/2}
+ \frac{\sinh(s|\omega|/2)}{\sinh(ls|\omega|/2)},
+ \qquad
+ \tau_D(z)=\frac{\sin^2(z/2)}{\pi\sin(lz/2)}.
+\end{equation}
+单独使用后一密度会留下核心极点。准确的抵消发生在
+\begin{equation}
+ \boxed{
+ \tau_D(z)+e^{\pm ilz/2}\tau_R(z)
+ =e^{\pm i(l-1)z/2}\frac{\sin(z/2)}{\pi}.}
+ \label{eq:tr-pole-cancellation}
+\end{equation}
+这是一条亚纯函数恒等式，故连续密度的极点抵消。原始 Fourier 乘子的留数还满足
+\begin{equation}\label{eq:auto-4}
+ \operatorname{Res}_{z=i\lambda_n}r_l(z)=\rho_{l,n},
+ \qquad
+ \operatorname{Res}_{z=i\lambda_n}
+ \left[e^{-z/2}\frac{\sinh(z/2)}{\sinh(lz/2)}\right]
+ =-(-1)^n\rho_{l,n}.
+\end{equation}
+由于相位在这些点等于同一个实符号，式\eqref{eq:tr-physical-poles}中包含实部的完整物理补偿项也一同抵消。这一步不能只用纯虚半留数代替。
+
+设上一块的创新长度为正整数，并对其因子采用同一规范。为简记使用如下符号及测试函数：
+\begin{align}
+ p&\in\mathbb N,\\
+ \widetilde E_t^Q(x)&=
+ g_l(st)e^{Qt}1_{\{x>Q\}}e^{-tx},\\
+ \widetilde E_u^L(x)&=
+ g_p(su)e^{Lu}1_{\{x>L\}}e^{-ux},\\
+ D_-(u)&=e^{-(L-Q)u}\frac{g_l(su)}{g_p(su)},
+ &D_+(u)&=\frac{e^{-(L+Q)u}}{g_l(su)g_p(su)}.
+ \label{eq:tr-dressing}
+\end{align}
+对任意当前标量矩定义
+\begin{align}
+ \mathcal K[Z](u,t)
+ ={}&D_+(u)e^{i(l-1)su/2}
+ \frac{\sin(su/2)}{\pi}Z(u,t)\notag\\
+ &-D_-(u)\frac{\sin(lsu/2)}{\pi}
+ \int_{\Gamma_v}e^{-2Qv}\Phi_l(sv)
+ \frac{Z(v,t)}{u-v}\,dv.
+ \label{eq:tr-merged-kernel}
+\end{align}
+右侧源向上一块右侧的传播为
+\begin{align}
+ B_{RR}^*\widetilde E_t^Q
+ ={}&e^{-ilst/2}D_-(t)\widetilde E_t^L\notag\\
+ &+\int_{\Gamma_u}
+ \left[-D_-(u)\frac{\sin(lsu/2)}{\pi(u-t)}
+ +\mathcal K[Z_L](u,t)\right]
+ \widetilde E_u^L\,du,
+ \label{eq:tr-same-transfer}
+\end{align}
+向左侧的传播则是反射后的
+\begin{equation}
+ B_{LR}^*\widetilde E_t^Q
+ =\int_{\Gamma_u}\mathcal K[Z_R](u,t)
+ \widetilde E_u^L\,du.
+ \label{eq:tr-cross-transfer}
+\end{equation}
+
+这两式的关键推导可以直接从半直线方程看出。右侧源的两个分量满足
+\begin{equation}
+ \psi_+=\mathsf B_+^{-1}E_t+\mathsf B_+^{-1}H_Q\psi_-,
+ \qquad
+ \psi_-=\mathsf B_+^{-1}H_Q\psi_+.
+ \label{eq:tr-psi-equations}
+\end{equation}
+把第一式代入同侧传播，再与异侧传播核合并。反馈源的参数位于输出射线上方，故式\eqref{eq:tr-phase-flip}选择正相位；相应直接反馈与异侧核形成式\eqref{eq:tr-pole-cancellation}。剩余双积分中的两个半直线因子恰好把交叉密度转成式\eqref{eq:tr-phi}。于是得到式\eqref{eq:tr-merged-kernel}。交换两分量即得式\eqref{eq:tr-cross-transfer}。只有已经消去核心极点的第一项允许转到输出射线；第二项仍保留内部核心积分及其离散留数。
+
+\subsection{统一射线、规范化端点与对数消去}
+
+有限个块的外部参数取嵌套的负角楔形域：
+\begin{equation}
+ 0<\delta<\phi_1<\cdots<\phi_m<\frac{\pi}{2},
+ \qquad
+ \Theta_a=[-\phi_m,-\phi_a].
+ \label{eq:tr-angle-wedges}
+\end{equation}
+第一个参数属于当前楔形域，传播积分的输出射线取上一层的上边界。它严格位于所有输入射线上方，仍留在负角区。直接项保留原参数，因为当前楔形域包含于上一层的楔形域，不需要把不同射线上的直接项虚构成同一条射线上的点质量。
+
+统一的小参数扇区为
+\begin{equation}
+ -\delta<\arg s<\pi+\delta.
+ \label{eq:tr-s-sector}
+\end{equation}
+内部射线使用两个补丁。选择
+\begin{equation}\label{eq:auto-5}
+ \theta>\delta,
+ \qquad
+ \delta<\gamma<\phi_1,
+ \qquad
+ \theta+\gamma+2\varepsilon<\pi.
+\end{equation}
+当参数角度低于上侧阈值时使用正角射线，当参数角度高于下侧阈值时使用另一条负角射线：
+\begin{align}
+ \arg v&=\theta,
+ &\arg s&<\pi-\theta-\varepsilon,\\
+ \arg v&=-\gamma,
+ &\arg s&>\gamma+\varepsilon.
+ \label{eq:tr-internal-cover}
+\end{align}
+原无量纲内部轮廓取为缩放后的频率轮廓。两个补丁覆盖式\eqref{eq:tr-s-sector}，并使内部乘积始终位于严格的上半平面。内部射线仍然高于所有外部射线，故式\eqref{eq:tr-merged-kernel}中的正相位不变。尤其有
+\begin{equation}
+ \Gamma_y=s\Gamma_v,
+ \qquad
+ |u-t|\ge c(|u|+|t|),
+ \qquad
+ |u-v|\ge c(|u|+|v|),
+ \qquad
+ |\lambda+sv|\ge c(\lambda+|sv|).
+ \label{eq:tr-denominator-bounds}
+\end{equation}
+最后一个估计对固定极点评价不可省略。单一正角内部射线在整个宽扇区中并不能保证它。
+
+在两个补丁的重叠处旋转内部射线，不穿越正轴核心极点、负的固定极点或外部源极点。合并式第一项中的矩是外部参数的解析函数；旋转它的参数射线时同样不穿越这些极点。因此各补丁定义同一个实际解析对象。所有外部 Gamma 参数与负轴保持固定角距离。
+
+设
+\begin{align}
+ a_l&=\frac{l-1}{\pi},
+ &\mathfrak c_l&=
+ \frac{l\log l-(l-1)(1+\log(2\pi))}{\pi},\\
+ Q&=Q_0+\frac{s}{2}
+ \bigl(a_l\log s+B_Q+S_Q\bigr),\\
+ L&=L_0+\frac{s}{2}
+ \bigl(a_p\log s+B_L+S_L\bigr).
+ \label{eq:tr-canonical-endpoints}
+\end{align}
+常数项可按既定端点规范选取，其余部分吸收到有界的余参数中。Gamma 展开给出
+\begin{equation}
+ g_l(z)=l^{-1/2}
+ e^{-a_lz\log z/2-(\mathfrak c_l+a_l\gamma_E)z/2}
+ A_{g,l}(z),
+ \qquad A_{g,l}(0)=1.
+ \label{eq:tr-local-g}
+\end{equation}
+局部解析因子与交叉密度满足
+\begin{equation}
+ \Phi_l(z)=z e^{a_lz\log z}A_{\Phi,l}(z),
+ \qquad A_{\Phi,l}(0)=\frac{a_l}{2}.
+ \label{eq:tr-local-phi}
+\end{equation}
+代入后，两个外部系数成为
+\begin{align}
+ D_-(u)
+ &=\sqrt{\frac p l}\,e^{-(L_0-Q_0)u}
+ e^{su((a_p-a_l)\log u+\nu_-)/2}
+ \frac{A_{g,l}(su)}{A_{g,p}(su)},\\
+ D_+(u)
+ &=\sqrt{lp}\,e^{-(L_0+Q_0)u}
+ e^{su((a_p+a_l)\log u+\nu_+)/2}
+ \frac{1}{A_{g,l}(su)A_{g,p}(su)},\\
+ \nu_-&=\mathfrak c_p-\mathfrak c_l
+ +(a_p-a_l)\gamma_E-B_L+B_Q-S_L+S_Q,\\
+ \nu_+&=\mathfrak c_p+\mathfrak c_l
+ +(a_p+a_l)\gamma_E-B_L-B_Q-S_L-S_Q.
+ \label{eq:tr-no-log-exterior}
+\end{align}
+内部核同时满足
+\begin{equation}
+ e^{-2Qv}\Phi_l(sv)
+ =sv e^{-2Q_0v}
+ e^{sv(a_l\log v-B_Q-S_Q)}A_{\Phi,l}(sv).
+ \label{eq:tr-no-log-interior}
+\end{equation}
+因此传播表达式中的所有小参数对数均已显式消去；这也包括同侧的不小直接项。
+
+\subsection{固定间隔范数与零扇区的普通 Borel 控制}
+
+取各端点之间的固定实数作为指数权重，所有射线均有统一正实部下界。每个轮廓补丁中，函数变量同时覆盖外部楔形域及该补丁实际使用的内部射线。Cauchy resolvent 的源空间可取
+\begin{equation}\label{eq:auto-6}
+ \|f\|_{X_t}=\sup_x(|x|+|t|)|f(x)|.
+\end{equation}
+缩放后的内部算子及一个基本不等式为
+\begin{align}\label{eq:auto-7}
+ (\mathcal T_s f)(x)
+ &=\int_{\Gamma_v}
+ \frac{e^{-2Qv}\Phi_l(sv)f(v)}{x+v}\,dv,\\
+ \frac{(|x|+|t|)|v|}{(|x|+|v|)(|t|+|v|)}&\le1.
+\end{align}
+由式\eqref{eq:tr-no-log-interior}及完整 Gamma 因子的扇区估计可得
+\begin{equation}
+ \|\mathcal T_s\|_{X_t\to X_t}\le C|s|,
+ \qquad
+ |Z_R(v,t)|+|Z_L(v,t)|\le\frac C{|v|+|t|},
+ \qquad
+ |Z_L(v,t)|\le\frac{C|s|}{|v|+|t|}.
+ \label{eq:tr-basic-norms}
+\end{equation}
+这些估计包含单个零参数极限。基底与跳跃分别使用
+\begin{equation}
+ \|Z\|_K=\sup_{t,u}(|t|+|u|)|Z(t,u)|,
+ \qquad
+ \|J\|_0=\sup_{t,u}|J(t,u)|.
+ \label{eq:tr-two-norms}
+\end{equation}
+未穿衣的外部矩还可使用
+\begin{equation}
+ \|K\|_{Q_*}=
+ \sup_{t,u}(|t|+|u|)e^{Q_*\operatorname{Re}(t+u)}|K(t,u)|,
+ \qquad
+ \|H\|_{Q_*}=
+ \sup_t|t|e^{Q_*\operatorname{Re}t}|H(t)|,
+ \label{eq:tr-slack-norms}
+\end{equation}
+其中权重严格小于相应的自由端点，并严格大于下一块端点。
+
+式\eqref{eq:tr-same-transfer}的直接项有界。其积分密度和异侧密度有如下基底估计，固定多项式因子可由缩小指数间隔吸收：
+\begin{equation}
+ |b(u,t)|\le
+ C|s|\frac{|u|}{|u|+|t|}e^{-d|u|}.
+ \label{eq:tr-base-b}
+\end{equation}
+对反馈双积分，所需的联合零点估计直接来自
+\begin{equation}\label{eq:auto-8}
+ |v|(|u|+|t|)\le(|v|+|t|)(|u|+|v|).
+\end{equation}
+不需要假设两个源参数同时趋零时存在有界普通矩。
+
+为与内部偶源矩连接，可固定权函数及两类源范数
+\begin{align}
+ w(t)&=(1+|t|)^2(1+|\log|t||),\\
+ \|J\|_{\mathfrak J}
+ &=\sup_t\frac{e^{-Q_{\rm in}\operatorname{Re}t}|J(t)|}{|t|w(t)},\\
+ \|\mathcal A\|_{\mathfrak A}
+ &=\sup_{t,u}
+ \frac{e^{-Q_{\rm in}\operatorname{Re}(t+u)}
+ |\mathcal A(t,u)|}{|tu|w(t)w(u)}.
+ \label{eq:tr-source-weights}
+\end{align}
+正弦加权的常源腿和双腿分别从一阶、二阶开始。与前一块尾矩组合时，只出现固定间隔下的可积核，例如
+\begin{equation}
+ \int_0^\infty\!\int_0^\infty
+ \frac{uv\,w(u)w(v)}{u+v}e^{-d(u+v)}\,du\,dv<\infty.
+ \label{eq:tr-gap-integrability}
+\end{equation}
+因此这些权函数容许实际出现的对数零点行为，同时保留中间 Schur 运算所需的连续性。
+
+下面给出普通 Gevrey 估计的实际依据。取固定小圆盘，使局部解析因子的 Taylor 系数服从 Cauchy 界。把一个基本积分中的全部 Laplace 变量绝对值之和记为总变量。在总变量与小参数乘积较小的区域，所有局部因子同时位于这个圆盘。指数中的对数满足
+\begin{equation}\label{eq:auto-9}
+ \frac{|\log W|^k}{k!}
+ \le\varepsilon^{-k}(W^{\varepsilon}+W^{-\varepsilon}).
+\end{equation}
+各阶系数及 Taylor 余项因此由固定指数权重下的 Gamma 积分或加权上确界控制：
+\begin{equation}\label{eq:auto-10}
+ \int_0^\infty e^{-dW}W^{N+j\pm\varepsilon}\,dW
+ =d^{-N-j-1\mp\varepsilon}\Gamma(N+j+1\pm\varepsilon)
+ \le C A^N N!.
+\end{equation}
+这里的固定整数只由基本积分的维数和权函数决定。在剩余区域，必须使用完整的 Gamma 因子，不能继续使用局部指数近似。所选射线补丁与 Stirling 公式给出
+\begin{equation}
+ |g_l(z)|+|g_l(z)^{-1}|\le C_\eta,
+ \qquad
+ |\Phi_l(z)|\le C_\eta |z|
+ \label{eq:tr-full-factor-bound}
+\end{equation}
+于相应闭角子域；固定端点间隔使远区余项指数小。由此，在上述 Banach 范数中得到实际余项估计
+\begin{equation}
+ \left\|F(s)-\sum_{n=0}^{N-1}F_ns^n\right\|
+ \le C A^N N!|s|^N.
+ \label{eq:tr-gevrey-remainder}
+\end{equation}
+这不是逐变量展开后再假设积分可交换，而是对整个基本积分的统一近远区分解。
+
+闭合 resolvent 和有限次乘积时，可使用普通一阶 Borel 变换及卷积范数
+\begin{align}
+ \widehat F(\xi)&=\sum_{n\ge1}F_n\frac{\xi^{n-1}}{(n-1)!},\\
+ \|\varphi\|_b&=
+ \sup_\xi e^{-b|\xi|}(1+b|\xi|)^2\|\varphi(\xi)\|,\\
+ \|\varphi*\psi\|_b&\le\frac4b\|\varphi\|_b\|\psi\|_b,\\
+ \|(F_0,\widehat F)\|_{\mathcal A_b}
+ &=\|F_0\|+\frac4b\|\widehat F\|_b.
+ \label{eq:tr-borel-algebra}
+\end{align}
+最后一行是次乘法的含单位范数。内部算子带显式的一阶小参数；取足够大的指数权重，其 Neumann 级数在这一代数中收敛。以下明确说明这里需要的求和与唯一性结论，避免把扇区中心方向和正实方向混为一谈。
+
+\paragraph*{闭方向弧上的求和引理。}
+设一个复 Banach 空间中的全纯函数定义于下列扇区：
+\begin{equation}
+ F:S_{\theta,\eta,R}\longrightarrow E,
+ \qquad
+ S_{\theta,\eta,R}
+ =\left\{0<|s|<R:\left|\arg s-\theta\right|<\frac\pi2+\eta\right\}.
+ \label{eq:tr-watson-sector}
+\end{equation}
+假设在包含闭合半周方向弧的一个固定较小扇区上，存在与阶数及方向无关的常数，使
+\begin{equation}
+ \left\|F(s)-\sum_{n=0}^{N-1}F_ns^n\right\|_E
+ \le C A^N N!|s|^N,
+ \qquad
+ \left|\arg s-\theta\right|\le\frac\pi2,
+ \qquad 0<|s|<R_0.
+ \label{eq:tr-watson-hypothesis}
+\end{equation}
+则普通 Borel 变换的收敛芽可解析延拓到中心射线的一个固定管状邻域，并在该邻域满足指数增长界：
+\begin{align}
+ \widehat F(\xi)&=\sum_{n\ge1}F_n\frac{\xi^{n-1}}{(n-1)!},\\
+ \Omega_{\theta,\varepsilon}
+ &=\left\{\operatorname{dist}
+ \bigl(\xi,e^{i\theta}[0,\infty)\bigr)<\varepsilon\right\},
+ &\|\widehat F(\xi)\|_E&\le C_1e^{B|\xi|}.
+ \label{eq:tr-watson-conclusion}
+\end{align}
+在足够小的 Borel 圆盘内，实际函数就是该方向的 Laplace 和：
+\begin{align}
+ D_{\theta,r}
+ &=\left\{\operatorname{Re}\frac{e^{i\theta}}s>\frac1r\right\},\\
+ F(s)&=F_0+\int_{e^{i\theta}[0,\infty)}
+ e^{-\xi/s}\widehat F(\xi)\,d\xi.
+ \label{eq:tr-watson-recovery}
+\end{align}
+本节的开角严格大于半周，故可在其内部选择完整的闭合半周方向弧，再取包含于该扇区的小 Borel 圆盘。只对每个单独方向给出形式展开，不能代替式\eqref{eq:tr-watson-hypothesis}。
+
+这是 Nevanlinna--Sokal 求和定理的强余项形式；Nikolaev 的附录 A.1.3 与 A.2.3 明确给出闭方向弧的条件及中心射线管状邻域的结论。Banach 值版本不需要新的隐函数假设。具体地，先减去前两个 Taylor 项，沿小 Borel 圆盘边界取 Bochner 逆 Laplace 积分：
+\begin{equation}
+ \widehat F(\xi)=F_1+
+ \frac1{2\pi i}\int_{\partial D_{\theta,r}}
+ e^{\xi/s}\frac{F(s)-F_0-F_1s}{s^2}\,ds.
+ \label{eq:tr-bochner-inverse}
+\end{equation}
+式 \eqref{eq:tr-bochner-inverse} 在中心射线上可按范数收敛，但离轴时不能在同一固定轮廓上仅减去任意有限阶 Taylor 项来证明管状延拓。管状延拓与指数控制应由有统一强余项的 Nevanlinna--Sokal 定理给出；这里凡用到算子值范数，必须核实相应 Banach 值定理的条件，而不能以逐个线性泛函的标量可和代替范数估计。在共同全纯函数空间上核实各基本对象并在 Borel 代数中求逆，是现稿的一项证明义务。
+
+\paragraph*{本证明使用的方向与差。}
+上侧构造的中心方向为正半周中点，下侧构造取其共轭。因此准确的方向是
+\begin{equation}
+ \theta_+=\frac\pi2,
+ \qquad
+ \theta_-=-\frac\pi2.
+ \label{eq:tr-two-summation-directions}
+\end{equation}
+各侧首先在其自己的合法外频率空间中完成 Banach 运算；不能强令下侧整个宽扇区仍使用上侧的负角外频率楔形域。最终人口及形状观测是有限维或标量函数，物理全有限阶匹配确定它们的共同形式级数。两侧 Borel 和再在各自较大的扇区中解析延拓到正实小参数附近；本手稿计算的是这两个延拓的差。
+
+这一区别不削弱非解析性反证。如果共同的标量级数收敛，则其解析和在两个 Borel 圆盘上都等于相应方向的 Borel 和；由恒等定理，两侧在正实轴附近的延拓也必须相同。因此非零延拓差已足以排除该共同级数收敛。这里只需最后标量观测的求和唯一性。固定的两片宽扇区本身并不额外证明普通 Borel 变换在正实射线两岸的全局边值、最先有限奇点的位置或完整重求和结构，本证明也不提出这些更强结论。
+
+强核范数中的一致性还有一个直接检验。零极点偶核的首个积分修正具有如下形式：
+\begin{equation}
+ Z_e^0(s;t,u)-\frac1{t+u}
+ =\int_{\Gamma_v}
+ \frac{e^{-2Qv}\Phi_l(sv)}{(t+v)(u+v)}\,dv+\cdots.
+ \label{eq:tr-uniform-k-check}
+\end{equation}
+乘以强范数权后，基本不等式把分母控制为内部频率的倒数。任意阶余项遂由固定指数权下的内部频率积分控制，并同时适用于外频率趋零、趋无穷以及与小参数倒数同阶的区域。所有小参数依赖均位于有固定指数衰减的内部频率中。后续新增的外部 Gamma 因子则带有式\eqref{eq:tr-no-log-exterior}的严格空间间隔。这说明零扇区的强范数估计不是逐点估计的替代物。
+
+以上结论只对零扇区作出。完整极点族所需的有界解析性可以直接验证。将指数权重替换为独立参数的整数幂，并在连续源空间中加入固定极点评价，得到
+\begin{align}\label{eq:auto-11}
+ (\mathcal P_{s,q}f)(x)
+ &=\sum_{n\in\mathcal N_l}p_{l,n}q^n
+ \frac{f(\lambda_n/s)}{\lambda_n+sx},\\
+ \|f\|_{\mathcal X_t}
+ &=\max\left\{
+ \sup_x(|x|+|t|)|f(x)|,
+ \sup_{n\in\mathcal N_l}
+ \left(\frac{\lambda_n}{|s|}+|t|\right)
+ |f(\lambda_n/s)|\right\}.
+\end{align}
+连续变量的上确界仍按当前补丁的射线域理解，不把另一补丁的整条射线强行加入本补丁的极点参数范数。两个内部射线补丁保证这些固定评价的分母一致可控；在重叠域，两种表达按同一解析函数比较。Gamma 比值在正轴上的界保证留数系数有界，因此
+\begin{equation}\label{eq:auto-12}
+ \|\mathcal P_{s,q}\|_{\mathcal X_t\to\mathcal X_t}
+ \le C\sum_{n\ge1}\frac{|q|^n}{\lambda_n}
+ \le\frac{C|q|}{1-|q|}.
+\end{equation}
+缩放后的连续算子在增广空间中仍为一阶小算子，故对于每个非零小参数，足够小的独立极点参数给出实际解析的 resolvent，且界在小参数上一致。另一方面，基本修正项已经具有形式
+\begin{equation}
+ \frac{s q}{(\lambda+st)(\lambda+su)}.
+ \label{eq:tr-q-counterexample}
+\end{equation}
+它在强范数中只有一致的零阶界，不能在固定非零极点参数下趋于零。因此完整独立极点族在强范数中的联合普通 Gevrey 结论不由上述论证推出，也不在这里使用。只在包含正实轴、使物理指数衰减的侧向域代入实际极点参数，从而提供实际解与零扇区的全有限阶匹配；不把完整物理解宣称延续到整个宽扇区。
+
+\subsection{首极点跳跃、弱范数与参数导数}
+
+本小节取块大小至少为二，固定
+\begin{equation}
+ \lambda_l=\frac{2\pi}{l},
+ \qquad
+ R_l^{\Phi}=\lim_{z\to\lambda_l}(\lambda_l-z)\Phi_l(z)>0,
+ \qquad
+ q=e^{-\lambda_l r},
+ \qquad
+ \delta p_l=2\pi iR_l^{\Phi}.
+ \label{eq:tr-first-pole}
+\end{equation}
+正号约定为上侧对象减下侧对象。局部轮廓变形及 resolvent 差恒等式给出首项
+\begin{equation}
+ \Delta V_\epsilon(\alpha,\eta)
+ =\epsilon\,\delta p_l q\,
+ V_\epsilon(\alpha,\lambda_l)
+ V_\epsilon(\lambda_l,\eta)
+ +o(q).
+ \label{eq:tr-rank-one-jump}
+\end{equation}
+这里仅把首个极点附近的有限轮廓移过实轴；剩余射线保持离轴，余项具有严格更大的指数作用量。局部积分与离散算子的差恒等式也给出参数导数所需的一致余项，而不需要假定全割线的积分可交换。
+
+固定极点评价满足
+\begin{align}
+ |V_\epsilon(st,\lambda_l)|&\le\frac{C}{\lambda_l+s|t|},\\
+ |Z_R(\lambda_l/s,t)|&\le\frac{Cs}{\lambda_l+s|t|},
+ &|Z_L(\lambda_l/s,t)|&\le\frac{Cs^2}{\lambda_l+s|t|},\\
+ |\Delta Z_\sigma(v,t)|&\le
+ \frac{Cs|q|}{(\lambda_l+s|v|)(\lambda_l+s|t|)}.
+ \label{eq:tr-jump-bounds}
+\end{align}
+这些估计先在小的正实参数上使用，并在相邻侧向域与固定规范化参数邻域中一致。它们意味着弱范数中的首跳为一阶小参数乘以指数项，但强范数只给出指数项本身的阶数。在两个外部参数均为小参数倒数量级时，这一区别不能忽略。
+
+把式\eqref{eq:tr-jump-bounds}代入合并传播式，第一项的外部正弦立即再提供一阶小参数。第二项还须单独检查其内部首极点。缩放后，极点留数、Cauchy 分母、外部正弦和固定极点评价依次给出
+\begin{equation}
+ \frac1s,\qquad
+ O(s),\qquad
+ O(s|u|),\qquad
+ O\!\left(\frac{s}{\lambda_l+s|t|}\right).
+ \label{eq:tr-residue-counting}
+\end{equation}
+其中第一项来自缩放后的密度，不能漏掉。总的传播密度跳跃因此满足
+\begin{equation}
+ |\Delta b(u,t)|
+ \le Cs^2|q|\,
+ \frac{|u|e^{-d|u|}(1+|u|)^M}{\lambda_l+s|t|}.
+ \label{eq:tr-transfer-jump}
+\end{equation}
+与上一块满足强 Cauchy 核界的基底配对后，这给出弱协方差范数中的二阶小参数乘以指数项。若再使用下一块提供的任意固定正指数余量，则
+\begin{equation}
+ \sup_t(1+|t|)e^{-\eta|t|}
+ \int_{\Gamma_u}|\Delta b(u,t)|(1+|u|)^M|du|
+ \le C_\eta s^2|q|.
+ \label{eq:tr-transfer-slack-jump}
+\end{equation}
+不得把这条带间隔的估计替换成无间隔强范数中的同阶断言。
+
+所有跳跃比较在相同端点、相同规范化余参数处进行。对固定复参数邻域缩小后应用 Cauchy 估计，任意固定阶参数导数保持上述阶数。物理端点导数与余参数导数的关系为
+\begin{equation}\label{eq:auto-13}
+ s\partial_Q=2\partial_{S_Q},
+ \qquad
+ s\partial_L=2\partial_{S_L}.
+\end{equation}
+若分别在两侧施加固定人口条件，端点自身的位移必须另由人口隐函数方程计算；传播直接项因端点位移产生的变化，不再自动服从式\eqref{eq:tr-transfer-jump}。
+
+\subsection{单零参数、常源抵消与偶空间接口}
+
+单个零源参数的极限是真实的支配收敛极限。内部测度在原点有一阶零点，抵消源的简单极点；另一外部参数保持非零时，Cauchy 分母提供可积支配。采用固定源归一化后，物理常源尾矩为
+\begin{equation}
+ \beta=\frac1{2\pi},
+ \qquad
+ H(t)=\frac{\beta s e^{-Qt}}{g_l(st)g_l(0)}V_+(st,0;r),
+ \qquad
+ H(t)\sim\frac{l\beta}{t}.
+ \label{eq:tr-mean-tail}
+\end{equation}
+外区长度无限，故不把两个参数同时为零的尾矩定义成普通有限矩。下一条泊松腿的正弦零点使式\eqref{eq:tr-mean-tail}在所需积分中可积。单零极限也不自动给出外频率在零点的高阶导数；本证明只使用该极限、质量有限部及规范化端点参数的导数，不以未经控制的零频率二阶矩代替能量形状恒等式。
+
+一般的常数标签也不需要额外的无界源定理。令上一块协方差为另一外部算子，并定义
+\begin{align}
+ C&=C_l+UWU^*,
+ &K&=U^*\chi_Q A_l^{-1}\chi_Q U,\\
+ \widetilde W&=(I+WK)^{-1}W,
+ &W_{\rm new}&=W_l+B\widetilde W B^*.
+ \label{eq:tr-woodbury}
+\end{align}
+这些是实参数物理解的精确算子恒等式。随后使用其精确轮廓表达定义相应零扇区，并在普通 Borel 代数中保留共同的形式恒等式；不把零极点辅助核直接当作原物理 Fredholm 方程的解。
+若当前前向源由一个常数创新和上一块尾源组成，则精确更新为
+\begin{align}
+ g&=\mu\,1+Uh_{\rm p},\\
+ h_{\rm new}
+ &=\frac{\mu}{l}W_l1
+ +B(I+WK)^{-1}\bigl(h_{\rm p}-\mu Wk_\eta\bigr),\\
+ k_\eta
+ &=U^*\chi_Q A_l^{-1}\chi_Q1
+ =\frac{1-B^*1}{l}.
+ \label{eq:tr-general-mean}
+\end{align}
+这些式子由 Woodbury 恒等式与泊松算子保持常数直接推出。涉及常数的关系按截断常源极限或上述单零参数极限理解，不假设常数属于平方可积空间。物理源的创新常数取当前块大小乘以固定源归一化，此时前后两步都满足均值等于协方差作用于常数的关系。人口阶梯测试源仅改变各步的常数创新，使用同一有限线性递推。
+
+式\eqref{eq:tr-general-mean}中的常数腿必须先合并左右两个输入通道。在零参数处，同侧自由积分和异侧首项的常数系数分别为
+\begin{equation}
+ -\frac{ls}{2\pi}D_-(0)
+ =-\frac{\sqrt{lp}\,s}{2\pi},
+ \qquad
+ \frac{s}{2\pi}D_+(0)
+ =+\frac{\sqrt{lp}\,s}{2\pi}.
+ \label{eq:tr-constant-cancellation}
+\end{equation}
+它们抵消。再利用
+\begin{equation}\label{eq:auto-14}
+ Z_R(u,0)+Z_L(u,0)
+ =\frac1u+O\!\left(s(1+|\log|u||)\right),
+\end{equation}
+便得合并后的密度属于式\eqref{eq:tr-source-weights}的单腿源空间。也可以直接用式\eqref{eq:tr-general-mean}中第一个表达式估计常数腿；这正是带正弦因子的内部常源矩。若把两个通道分别粗略估计成零阶参数密度，再与式\eqref{eq:tr-mean-tail}配对，会制造一个并不存在的对数发散。
+
+实际人口与形状观测均可留在偶空间。取归一化偶测试函数及偶源
+\begin{equation}
+ F_{\sigma,t}(x)=1_{\{\sigma x>Q\}}e^{-\sigma tx},
+ \qquad
+ F_t^e=\frac{F_{+,t}+F_{-,t}}{\sqrt2},
+ \qquad
+ v_t^e=\sqrt2\cosh(tx),
+ \qquad
+ Z_e=Z_R+Z_L=sV_+.
+ \label{eq:tr-even-interface}
+\end{equation}
+偶传播的同侧自由项保持不变，反馈项只需把合并核中的矩替换为偶矩：
+\begin{equation}\label{eq:auto-15}
+ (B^*)_e=B_{RR}^*+B_{LR}^*,
+ \qquad
+ b_e(u,t)=
+ -D_-(u)\frac{\sin(lsu/2)}{\pi(u-t)}
+ +\mathcal K[Z_e](u,t).
+\end{equation}
+因此有限分块递推只需内部偶源矩，不以尚未另行建立的奇源估计作为输入。上述两半直线公式用于证明合并恒等式，并未把完整奇源定理隐含加入结论。
+
+本节给出的接口保留了严格的范围区分：零扇区在普通 Borel 代数中闭合；完整极点族只需有界解析，以保证物理全有限阶匹配；首跳跃在弱范数中传播，跨越固定空间间隔后再获得额外的小参数阶数。所有结论限于端点严格有序的紧集，不声称在端点碰合时仍有同一组统一常数。
+
+\section{有限活跃块的闭合与人口归一化}
+\label{sec:finite-block-induction}
+
+本节固定有限个活跃簇标签
+\[
+  m_1<\cdots<m_r,\qquad m_0=0,\qquad
+  l_a=m_a-m_{a-1},\qquad \beta=\frac1{2\pi}.
+\]
+其弱耦合极限端点满足
+\[
+  \bar Q_1>\cdots>\bar Q_r>0.
+\]
+以下常数在这个严格端点区域的任意紧子集上一致。各端点采用共同的小参数，而不分别引入互不相容的耦合变量：
+\begin{equation}
+ Q_a=\bar Q_a+\frac{s}{2}
+ \bigl[a_{l_a}\log s+B_a+S_a\bigr],
+ \qquad
+ a_l=\frac{l-1}{\pi},
+ \qquad
+ B_a=C_{l_a}^0-a_{l_a}\log(2\bar Q_a).
+ \label{eq:ind-canonical}
+\end{equation}
+所有规范参数均取自一个固定复多圆盘；在需要导数时改用其较小同心多圆盘。
+以下算子恒等式先在实正耦合上建立。复参数配对指实轴双线性配对的全纯延拓；转置不包含对复参数的共轭。复端点的延拓由后面的核与 Laplace 表达式定义，而不把复数当作实直线区间的特征函数。
+
+\subsection{偶子空间与两种不同的范数}
+
+我们只使用偶子空间。原方程、对称区间上的限制算子、所有 Poisson 算子以及条件协方差都保持奇偶性，而物理常源和下文的人口阶梯测试源全部为偶函数。因此这个限制没有减少所需人口或能量观测量，也不需要额外假设奇源的 Wiener--Hopf 定理。
+
+令
+\[
+ P=P_{s/2},\qquad
+ C_l=\sum_{j=0}^{l-1}P^{2j},\qquad
+ I_a=[-Q_a,Q_a],\qquad E_a=I_a^c.
+\]
+以原始标量因子 \(g_l(0)=l^{-1/2}\) 归一化偶外测试：
+\begin{equation}
+ \widehat F_{a,t}(x)
+ =g_{l_a}(st)e^{Q_at}
+ \frac{\mathbf1_{\{x>Q_a\}}e^{-tx}
+       +\mathbf1_{\{x<-Q_a\}}e^{tx}}{\sqrt2}.
+ \label{eq:ind-even-probe}
+\end{equation}
+对应的内区源是
+\[
+ \varphi_t(x)=\sqrt2\cosh(tx).
+\]
+故所用内区 Gram 恰是前节偶标量源 Gram 的两倍。这个因子来自正交奇偶分解，不能任意删去。
+
+对外协方差和外均值分别定义
+\[
+ Z_a(t,u)=\langle \widehat F_{a,t},
+                  W_a\widehat F_{a,u}\rangle,
+ \qquad
+ H_a(t)=\langle \widehat F_{a,t},h_a\rangle.
+\]
+基准函数与极点差分使用不同范数：
+\begin{align}
+ \|Z\|_{\mathfrak K}
+   &=\sup_{t,u}(|t|+|u|)|Z(t,u)|,
+ &\|J\|_{\mathfrak J}
+   &=\sup_{t,u}|J(t,u)|,
+ \label{eq:ind-two-cov-norms}\\
+ \|H\|_{\mathfrak H}
+   &=\sup_t |tH(t)|,
+ &\|J_H\|_{\mathfrak J_H}
+   &=\sup_t|J_H(t)|.
+ \label{eq:ind-two-mean-norms}
+\end{align}
+参数的外部扇形和积分射线取自前节的有限层嵌套负角扇形。内部轮廓使用两个相容图：一个在正角射线上，一个在仍高于全部外部射线的负角射线上。两图重叠时，缩放后的内部变量始终留在上半平面的闭子扇形内。因此既不穿过正实轴核心极点，也不穿过固定极点源产生的零分母。下面所有范数均在这些具有固定角间距的域中计算。
+
+孤立偶核心的归一化外 Gram 为
+\[
+ Z_l^{\mathrm{bare}}(t,u)=sV_+(st,su).
+\]
+若第一核心极点为 \(\lambda_l=2\pi/l\)，其一阶差分具有精确的秩一形式
+\begin{equation}
+ \Delta Z_l^{\mathrm{bare}}(t,u)
+ =s\,\delta p_l\,q_l\,
+ V_+(st,\lambda_l)V_+(\lambda_l,su)
+ +O(q_l^2).
+ \label{eq:ind-bare-profile}
+\end{equation}
+因而弱差分范数给出 \(O(sq_l)\)。强范数一般只能给出 \(O(q_l)\)：当外参数约为 \(1/s\) 时，强范数的额外权正好消掉一个小参数。后文不会把弱范数结论提升成没有空间间隔权的强范数结论。
+
+前节合并外尾转移引理，在偶子空间上的接口是同侧与异侧转移之和。它保留一个非小的直接项，并具有如下形式：
+\begin{equation}
+ B^{\mathsf T}\widehat F_t
+ =d_s(t)\widehat F_t^{\,\mathrm{p}}
+   +\int b_s(u,t)\widehat F_u^{\,\mathrm{p}}\,du.
+ \label{eq:ind-transfer-interface}
+\end{equation}
+这里上标仅表示前一外区。直接项保留输入参数本身，该参数属于前一层较大的外部扇形；不需要额外移动它的轮廓。对某个固定间隔常数 \(\eta>0\)，有
+\begin{align}
+ |d_s(t)|&\leq Ce^{-\eta|t|},
+ \label{eq:ind-transfer-direct}\\
+ |b_s(u,t)|
+ &\leq C|s|\,
+ \frac{|u|w(u)e^{-\eta|u|}}{|u|+|t|},
+ \qquad
+ w(u)=(1+|u|)^2(1+|\log|u||).
+ \label{eq:ind-transfer-regular}
+\end{align}
+这些估计也成立于零极点部分的 Borel 范数。其自身核心的一阶差分满足
+\begin{equation}
+ |\Delta b_s(u,t)|
+ \leq C|s|^2|q_l|\,|u|w(u)e^{-\eta|u|}.
+ \label{eq:ind-transfer-jump}
+\end{equation}
+精确留数公式还保留
+\((\lambda_l+|su|)^{-1}(\lambda_l+|st|)^{-1}\)
+型因子。式 \eqref{eq:ind-transfer-jump} 只用于弱差分估计；不声称在无限频率强算子范数中仍有相同的阶。
+
+\subsection{中间协方差逆的实际收敛}
+
+暂略层指标。设旧条件协方差为 \(W\)，当前孤立标量核心及其限制为
+\[
+ S_0=\chi C_l\chi,\qquad
+ W_l=C_l-C_l\chi S_0^{-1}\chi C_l,
+ \qquad
+ N_l=I-C_l\chi S_0^{-1}\chi.
+\]
+令
+\[
+ U=P^lE_{\mathrm{p}},\qquad
+ K=U^{\mathsf T}\chi S_0^{-1}\chi U,\qquad B=N_lU.
+\]
+Woodbury 恒等式给出
+\begin{equation}
+ W_{\mathrm{new}}
+ =W_l+B\widetilde W B^{\mathsf T},
+ \qquad
+ \widetilde W=(I+WK)^{-1}W.
+ \label{eq:ind-woodbury}
+\end{equation}
+这个写法不要求先对 \(W\) 求逆。
+
+设旧端点为 \(L\)，并记
+\[
+ d_{\mathrm p}(t)=g_{\mathrm p}(st)e^{Lt},
+ \qquad
+ D_l(s,t)=\frac{\sin(lst/2)}{\pi}.
+\]
+Poisson 外腿给出精确因子分解
+\[
+ \chi U
+ =\int\varphi_t\,
+       \frac{D_l(s,t)}{d_{\mathrm p}(t)}
+       \bigl(\widehat F_t^{\,\mathrm p}\bigr)^{\mathsf T}\,dt.
+\]
+因此中间更新在归一化外 Gram 中为
+\begin{equation}
+ \widetilde Z=(I+Z\mathscr A)^{-1}Z,
+ \qquad
+ \mathscr A(t,u)=
+ \frac{D_l(s,t)D_l(s,u)}
+ {d_{\mathrm p}(t)d_{\mathrm p}(u)}
+ \langle\varphi_t,S_0^{-1}\varphi_u\rangle .
+ \label{eq:ind-middle-gram}
+\end{equation}
+这里乘法包括实际轮廓积分。并未把旧协方差当成解析于耦合参数的外加数据。
+
+偶标量源引理及两区间的严格间隔给出
+\begin{equation}
+ |\mathscr A(t,u)|
+ \leq C|s|^2|tu|w(t)w(u)
+       e^{-\eta(|t|+|u|)}.
+ \label{eq:ind-middle-kernel}
+\end{equation}
+零频的对数权保留在此式中。指数间隔只能吸收无穷远处的增长，不能代替原点处的估计。定义
+\[
+ A_0=\int_0^\infty w(u)e^{-\eta u}\,du,
+ \qquad
+ A_1=\int_0^\infty u w(u)e^{-\eta u}\,du.
+\]
+二者有限。若
+\[
+ F(t)=\int_0^\infty
+       \frac{u w(u)e^{-\eta u}}{t+u}\,du,
+\]
+则在实正射线上
+\[
+ F(t)\leq\min(A_0,A_1/t),
+ \qquad
+ (t+z)F(t)F(z)\leq2A_0A_1.
+\]
+具有固定角间距的复射线仅改变常数。因此
+\begin{equation}
+ \|Z_1\mathscr A Z_2\|_{\mathfrak K}
+ \leq C_\eta |s|^2
+ \|Z_1\|_{\mathfrak K}\|Z_2\|_{\mathfrak K}.
+ \label{eq:ind-middle-strong}
+\end{equation}
+实际 Neumann 级数在小参数下收敛。
+
+同一个计算给出弱范数接口
+\begin{align}
+ \|Z\mathscr A J\|_{\mathfrak J}
+ +\|J\mathscr A Z\|_{\mathfrak J}
+ &\leq C_\eta |s|^2
+       \|Z\|_{\mathfrak K}\|J\|_{\mathfrak J},
+ \label{eq:ind-middle-mixed}\\
+ \|Z_1(\Delta\mathscr A)Z_2\|_{\mathfrak J}
+ &\leq C_\eta |s|^3|q_l|
+       \|Z_1\|_{\mathfrak K}\|Z_2\|_{\mathfrak K}.
+ \label{eq:ind-middle-own-jump}
+\end{align}
+第二式使用偶源引理的两条正弦腿：其自身一阶极点差分为 \(O(s^3q_l)\)。
+
+对两个侧向值，精确逆差分恒等式是
+\begin{align}
+ \widetilde Z_+-\widetilde Z_-
+ ={}&(I+Z_+\mathscr A_+)^{-1}
+       (Z_+-Z_-)
+       (I+\mathscr A_-Z_-)^{-1}
+ \notag\\
+ &-\widetilde Z_+
+       (\mathscr A_+-\mathscr A_-)
+       \widetilde Z_- .
+ \label{eq:ind-middle-difference}
+\end{align}
+故旧的 \(O(sq_b)\) 弱差分被保留，当前核心通过中间逆引入的差分仅为 \(O(s^3q_l)\)。
+
+这些证明也适用于以前文的幺 Borel 代数范数取代绝对值。零极点输入属于该代数；式
+\eqref{eq:ind-middle-kernel} 从二阶开始，故增大 Borel 指数权后，其正阶理想范数任意小。式
+\eqref{eq:ind-middle-strong} 因此证明零极点中间逆在同一 Borel 代数中收敛。这里没有把任意大参数全纯函数自动认作 Gevrey 函数。
+
+\subsection{任意常数测试源的递推}
+
+物理均值满足
+\[
+ h_a=\beta W_a1.
+\]
+这是由 \(C_l1=l\)、\(P1=1\) 和条件更新直接归纳得到的。不过，仅这个特殊恒等式还不足以控制人口阶梯测试源，故需写出一般均值递推。
+
+设旧残余均值为 \(h\)，当前常数创新为
+\(\zeta=\delta\mu\,1\)。当前观测前均值为 \(\zeta+Uh\)。定义
+\[
+ k_\zeta=U^{\mathsf T}\chi S_0^{-1}\zeta,
+ \qquad
+ \widetilde h=(I+WK)^{-1}(h-Wk_\zeta).
+\]
+直接代入 Woodbury 公式得到
+\begin{equation}
+ h_{\mathrm{new}}=N_l\zeta+B\widetilde h,
+ \qquad
+ \rho=S_0^{-1}(\zeta+U\widetilde h).
+ \label{eq:ind-general-mean}
+\end{equation}
+又因 \(N_l1=W_l1/l\)，等价地
+\begin{equation}
+ h_{\mathrm{new}}
+ =\frac{\delta\mu}{l}W_l1+
+ B(I+WK)^{-1}
+ \bigl[h-\delta\mu\,WU^{\mathsf T}\chi S_0^{-1}\chi1\bigr].
+ \label{eq:ind-mean-b10}
+\end{equation}
+这些是精确恒等式，而非仅保留低阶项的关系。
+
+额外源 \(U^{\mathsf T}\chi S_0^{-1}\chi1\) 是一条正弦外腿附着于标量常源矩。偶标量单零源引理给出其 Laplace 系数的估计
+\begin{equation}
+ |k_1(t)|\leq C|s|\,|t|w(t)e^{-\eta|t|},
+ \qquad
+ |\Delta k_1(t)|
+ \leq C|s|^2|q_l|\,|t|w(t)e^{-\eta|t|}.
+ \label{eq:ind-one-zero-source}
+\end{equation}
+也有代数恒等式
+\[
+ U^{\mathsf T}\chi S_0^{-1}\chi1=\frac{1-B^{\mathsf T}1}{l}
+\]
+成立于旧外区。但从两半线公式取此单零极限时，必须先合并两条符号通道：分侧的常数阶 Laplace 系数相消之后才有式
+\eqref{eq:ind-one-zero-source}。不能把分侧的 \(O(s)\) 系数与旧的 \(1/u\) 尾矩分别相乘。上述偶单零源估计避免了这个问题，也没有把常数当作平方可积向量。
+
+转移的正则部分作用于基准均值时，由
+\eqref{eq:ind-transfer-regular} 得到
+\[
+ C|s|\int_0^\infty
+       \frac{w(u)e^{-\eta u}}{u+|t|}\,du.
+\]
+它在原点可以含对数，但乘以 \(|t|\) 后有界。因此转移保持
+\(\mathfrak H\)。作用于有界弱差分时，其绝对积分有界，故保持
+\(\mathfrak J_H\)。自身差分
+\eqref{eq:ind-transfer-jump} 中的 \(|u|\) 则消去基准均值的 \(1/|u|\)，给出真正的 \(O(s^2q_l)\) 弱差分。结合中间逆的同类估计，式
+\eqref{eq:ind-mean-b10} 同时闭合全部常数创新源。
+
+\subsection{有限归纳的范围与物理解的平坦比较}
+
+从首个孤立标量核心开始，式
+\eqref{eq:ind-woodbury}、\eqref{eq:ind-middle-strong} 和
+\eqref{eq:ind-transfer-interface} 逐层给出零极点外 Gram、均值及所需源矩的普通 Gevrey--Borel 闭合。转移的直接部分不小，但它有界；只有中间环路以及转移的正则部分需要小量估计。有限层数使这些常数始终可控。
+
+每个新层的孤立核心提供其自身的 \(O(sq_a)\) 弱尾差分。旧核心差分经中间逆和转移保留在弱尾空间中；一旦进入严格更小的内区，一条新的 Poisson 腿使其均值贡献为 \(O(s^2q_b)\)，两条腿使其协方差核贡献为 \(O(s^3q_b)\)。所以旧的非解析项始终被保留，同时具有可核对的正阶传播估计。
+
+普通 Borel 闭合在这里仅断言于零极点部分。保留独立小极点变量时，同一实际逆给出有界且关于这些变量全纯的强范数族；不额外断言它在无限频率强范数中具有联合的普通耦合展开。式
+\eqref{eq:ind-bare-profile} 已说明后一种更强断言一般不成立。
+这里的零极点对象由精确 Gram 表达式中指定的标量 Wiener--Hopf 轮廓定义，并不是宣称去掉极点后仍在求同一个实轴 Fredholm 算子的逆。带极点与零极点对象的正确渐近联系由下一段的平坦比较给出。
+
+物理比较只需要正实轴附近的右半平面闭子扇形。令极点变量取实际指数
+\[
+ q_a=\exp\!\left(-\frac{2\lambda_aQ_a}{s}\right).
+\]
+它们在该扇形内以正作用量指数衰减。带极点族与零极点族之差因此平坦；所有带严格空间间隔的人口泛函也保持平坦。人口隐函数的可逆线性部分把这个比较传递给实际端点。下文的一阶人口中心计算表明，每个物理解都进入同一个规范隐函数邻域；该邻域中的局部唯一性便完成物理识别。这里不依赖另一个未在本文陈述的全局唯一性定理。复扇形中的 Cauchy 估计还控制平坦差分的任意固定阶导数。这个比较只用于确认共同的渐近系数，不把物理解延伸到指数增长的左半平面。
+
+\subsection{阶梯测试与人口差分的首项}
+
+记
+\[
+ D_a=\sum_{b\geq a}d_{m_b}=p_{m_a}.
+\]
+其常数测试序列为
+\[
+ \mu_b^{(a)}=\mathbf1_{\{b\geq a\}},
+ \qquad
+ \mu_b^{(a)}-\mu_{b-1}^{(a)}=\delta_{ab}.
+\]
+若完整有限区间算子记为 \(\mathcal M\)，物理源为
+\(a_b=m_b\beta\)，则精确二次 Schur 分解给出
+\begin{equation}
+ D_a
+ =\langle\mu^{(a)},\mathcal M^{-1}a\rangle
+ =\sum_b
+   \langle f_b^{(a)},S_b^{-1}g_b\rangle.
+ \label{eq:ind-quadratic-ldu}
+\end{equation}
+其中 \(f_b^{(a)}\) 与 \(g_b\) 分别是两个源的前向残余，\(S_b\) 是实际枢轴。由于跳步 Markov 分解和 Poisson 算子保持常数，这些前向残余正由
+\eqref{eq:ind-general-mean} 的常数创新递推给出。
+
+阶梯测试在第 \(a\) 层之前恒为零；第 \(a\) 层源恰为 \(1\)；所有以后层的源均附带一条严格分隔的 Poisson 腿，故从 \(O(s)\) 开始。物理源在第 \(b\) 层为
+\[
+ g_b=l_b\beta+O(s),
+\]
+且其继承极点项从 \(O(s^2q_j)\) 开始。实际枢轴相对于孤立标量核心的修正从 \(O(s^2)\) 开始，继承极点项从 \(O(s^3q_j)\) 开始。
+
+在第 \(a\) 层，两个源的常数部分为 \(1\) 和
+\(l_a\beta\)，故孤立核心的首留数恰是其常密度质量留数。单正弦源引理把非常数部分对留数的影响控制为相对 \(O(s)\)。枢轴的 Woodbury 修正有两条正弦腿，阶数更高。在以后层，测试源本身为 \(O(s)\)，所以该层的自身核心留数只能贡献 \(O(s^2q_b)\)。若两侧完整减零极点的误差能在各自固定轮廓内统一控制，并通过同一个物理人口泛函相减，则预期得到
+\begin{equation}
+ \Delta D_a
+ =-\frac{2\pi i\beta C_{D,l_a}}{\lambda_a}\,s q_a
+   +O\!\left(s^2\sum_b|q_b|\right),
+ \qquad
+ C_{D,l}=\frac{2R_{\Phi,l}}{\lambda_l},
+ \label{eq:ind-number-leading}
+\end{equation}
+其中
+\[
+ R_{\Phi,l}
+ =\lim_{y\to\lambda_l}(\lambda_l-y)\Phi_l(y)>0.
+\]
+当 \(l_a=1\) 时，式中该层的内禀项缺席。高阶极点及极点乘积具有更大的正作用量，可在实正轴上的上述余项中吸收；这里没有声称完整跨区域的指数扇区定理。
+
+余项估计是在固定规范多圆盘中，在逐项提出各显式极点指数后成立的。其系数仍为一致有界的全纯函数。因此该估计在较小多圆盘上经任意固定次规范参数导数后仍成立。这一事实不能由单纯的逐点小量结论替代。
+
+\subsection{一阶人口中心的直接计算}
+
+零阶条件协方差和物理均值为
+\[
+ W_a^{(0)}=\sum_{b\leq a}l_bE_b,\qquad
+ h_a^{(0)}=\beta\sum_{b\leq a}l_b\mathbf1_{E_b}.
+\]
+在第 \(a\) 层引入的阶梯测试，其以后零阶残余均值为
+\(\mathbf1_{E_a}\)。对 \(Q_b>Q_a\)，Poisson 核的直接积分给出
+\begin{equation}
+ \int_{-Q_a}^{Q_a}
+ P_{l_as/2}\mathbf1_{E_b}(x)\,dx
+ =\frac{l_as}{\pi}
+   \log\frac{Q_b+Q_a}{Q_b-Q_a}+o(s).
+ \label{eq:ind-poisson-center}
+\end{equation}
+当前标量逆在零阶为 \(1/l_a\)。所以过去的第 \(b\) 层对
+\eqref{eq:ind-quadratic-ldu} 的一阶贡献为
+\(\beta l_bs\log R_{ab}/\pi\)。以后的第 \(b\) 层中，物理常源与标量逆的因子相消，阶梯尾源给出相同形式的贡献。双腿枢轴修正为二阶。因此
+\begin{equation}
+ D_a=\beta s M_{l_a}(2Q_a/s)
+ +\frac{\beta s}{\pi}
+   \sum_{b\ne a}l_b\log R_{ab}+o(s),
+ \qquad
+ R_{ab}=\frac{Q_a+Q_b}
+ {Q_{\min(a,b)}-Q_{\max(a,b)}}.
+ \label{eq:ind-real-center}
+\end{equation}
+这是一阶人口中心的一般有限层计算，不是从两个活跃块的实例外推。
+
+孤立质量的规范化为
+\[
+ M_l(r)=r+a_l\log r-C_l^0+o(1).
+\]
+将 \eqref{eq:ind-canonical} 代入后，其两个耦合对数精确抵消。取
+\(\bar Q_a=\pi p_{m_a}\)，并定义零极点人口缺陷
+\[
+ F_a(s,S,p)=
+ \frac{D_a(s,S,p)-p_{m_a}}{\beta s},
+\]
+便得到
+\begin{equation}
+ F_a(0,S,p)
+ =S_a+\frac1\pi\sum_{b\ne a}l_b\log R_{ab}^{(0)},
+ \qquad
+ \partial_SF(0,S,p)=I_r,
+ \label{eq:ind-center-jacobian}
+\end{equation}
+其中
+\[
+ R_{ab}^{(0)}
+ =\frac{p_{m_a}+p_{m_b}}
+ {p_{m_{\min(a,b)}}-p_{m_{\max(a,b)}}}.
+\]
+复人口邻域中的分母沿用固定的实轴次序，并选择上述正实值对数的局部分支，故这些中心也是全纯函数。
+
+\paragraph*{物理端点进入规范邻域。}
+第 \ref{sec:model} 节已证明任意物理端点趋向同一个严格自由端点。式 \eqref{eq:ind-real-center} 及孤立质量的余项在这个严格端点室的紧子集上统一；其一阶推导只用实际算子的强极限和具有固定间隔的 Poisson 腿，不预设规范参数有界。将固定人口代入该式，先得
+\[
+ Q_a-\bar Q_a=O(s|\log s|),
+\]
+再把质量的对数项展开一次，得到
+\[
+ \frac{2(Q_a-\bar Q_a)}s-a_{l_a}\log s-B_a
+ \longrightarrow S_{a,0}.
+\]
+所以物理端点确实进入下文实际隐函数定理的同一局部邻域。完整极点人口映射由精确射线与 Schur 恒等式给出，其局部唯一解即为物理解；此结论不把零极点辅助映射误当成原物理方程。
+
+\subsection{普通 Borel 隐函数及导数接口}
+
+零极点人口泛函是已闭合源空间上的连续泛函，所以属于同一个普通 Gevrey--Borel 类。其常数项被目标人口减去；除以 \(s\) 仍属于该类。令
+\[
+ S_{a,0}(p)
+ =-\frac1\pi\sum_{b\ne a}l_b\log R_{ab}^{(0)},
+ \qquad Y=S-S_0(p).
+\]
+则
+\[
+ F(s,S_0+Y,p)=Y+\mathcal R(s,Y,p),
+ \qquad \mathcal R(0,Y,p)=0.
+\]
+在本文的幺 Borel Banach 代数中，增大指数权 \(B\) 后，正阶理想的范数满足
+\[
+ \|\mathcal R\|_B\leq C/B,\qquad
+ \|\partial_Y\mathcal R\|_B\leq C/B.
+\]
+在一个固定小球内，映射 \(Y\mapsto-\mathcal R(s,Y,p)\) 因而收缩。它给出唯一零极点解 \(S(s,p)\)，其 Borel 和与实际零极点人口方程的解由局部唯一性一致。这个论证只使用本文已证明的卷积代数引理与有限维参数的 Cauchy 估计。
+
+所有常数在严格人口区域的一个固定复邻域上一致。因此人口导数通过较小邻域的 Cauchy 估计得到，仍属于同一普通 Borel 类。保留实际小极点变量时，仅需实际有界逆及其变量全纯性；在右半平面作物理指数代入后，上一小节的平坦比较把此解识别为物理端点的规范展开。
+
+对 Jacobian 差分，正确的固定域接口是
+\begin{equation}
+ s\partial_{Q_a}=2\partial_{S_a}.
+ \label{eq:ind-canonical-derivative}
+\end{equation}
+在 \eqref{eq:ind-number-leading} 中提出指数后使用该式及规范多圆盘的 Cauchy 估计，并由
+\[
+ d_{m_a}=D_a-D_{a+1}
+\]
+返回簇人口坐标，可得
+\begin{equation}
+ \Delta J
+ =4\pi i\beta\sum_a C_{D,l_a}q_a
+   (e_a-e_{a-1})e_a^{\mathsf T}
+   +O\!\left(s\sum_a|q_a|\right),
+ \qquad e_0=0.
+ \label{eq:ind-jacobian-leading}
+\end{equation}
+把两侧端点重新固定到相同人口，只使规范修正改变
+\(O(\sum_a|q_a|)\)。自由 Jacobian 不依赖这些修正，其下一阶项因此只增加式
+\eqref{eq:ind-jacobian-leading} 已允许的余项。没有在保持规范参数有界的同时，错误地把物理端点放进与耦合无关的固定半径圆盘。
+
+最后，供下一节的形状恒等式使用，规范端点直接给出
+\begin{align}
+ Q_{a,p}
+ &=\bar Q_{a,p}
+   +\frac{s}{2}(B_{a,p}+S_{a,p}),
+ \label{eq:ind-pop-derivative}\\
+ Q_a-sQ_{a,s}
+ &=\bar Q_a-\frac{a_{l_a}}2s
+   -\frac{s^2}{2}S_{a,s}.
+ \label{eq:ind-radial-derivative}
+\end{align}
+整数块长的系数与人口无关，所以两式均没有耦合对数。人口导数的一致控制及 \(s^2\partial_s\) 对本文 Borel 类的保持性，使这些式子成为普通 Borel 函数的恒等式，而不只是形式上的对数抵消。本节到此只建立人口、Jacobian 及所需径向组合的结论；不额外宣称部分平衡能量的全阶光滑性或完整全局指数重求和。
+
+\section{由人口映射到能量的精确形状恒等式}
+\label{sec:shape}
+
+本节是物理 Fredholm 方程的恒等式，不是对零极点辅助解直接套用物理方程。后文通过全有限阶匹配和普通 Borel 代数把其形式版本用于零扇区。
+
+固定耦合，令 \(B\) 表示常数源逆解在右端点的取值矩阵，令 \(J_Q\) 表示簇人口关于端点的 Jacobian：
+\begin{equation}
+ B_{ji}=(A^{-1}e_i)_j(Q_j),\qquad
+ J_Q=2B^{\mathsf T}\operatorname{diag}(\rho_b),\qquad
+ \rho_b=Ba.
+ \label{eq:root-jacobian}
+\end{equation}
+端点移动的两个对称边界项给出第二式。特别地，
+\begin{equation}
+ J_Q^{\mathsf T}a=2\rho_b^{\odot2}.
+ \label{eq:root-boundary-identity}
+\end{equation}
+后文的规范化构造保证零点附近的自由 Jacobian 可逆，所以这里涉及的矩阵逆及端点除法均有效。
+
+令 \(\phi=A^{-1}(xa)\)。这是奇函数。对其方程作空间微分，再与常数源逆解配对。积分分部的右端点和左端点项合并，得到
+\begin{equation}
+ d=2B^{\mathsf T}\phi_b.
+ \label{eq:root-odd-identity}
+\end{equation}
+更具体地，微分方程中的边界核配对为
+\(2\phi_{b,j}(\delta_{ij}-B_{ji})\)，与左端的
+\(2\phi_{b,i}\) 相消后即为该式。这里仅使用物理算子在奇子空间的通常有界逆，不使用奇源的重求和结论。
+
+设二次能量源为 \(w\)，并选择常数向量 \(\mu\)，使
+\begin{equation}
+ \varepsilon=A^{-1}(w-\mu),\qquad
+ \varepsilon_j(Q_j)=0.
+ \label{eq:root-dressed-energy}
+\end{equation}
+双线性端点变分表明 \(\mu=\mathcal E_d\)。由于端点值为零，空间微分没有额外边界项，因而
+\begin{equation}
+ A\varepsilon'=\frac{2xa}{\beta},\qquad
+ \varepsilon'_b=\frac1\beta B^{-\mathsf T}d.
+ \label{eq:root-energy-gradient}
+\end{equation}
+对端点条件再作变分，有
+\(B\,d\mu=\operatorname{diag}(\varepsilon'_b)dQ\)。结合人口 Jacobian 得到
+\begin{equation}
+ \mathcal E_{dd}=\frac1{2\beta}B^{-1}
+ \operatorname{diag}\left(\frac{B^{-\mathsf T}d}{\rho_b}\right)
+ B^{-\mathsf T}.
+ \label{eq:root-energy-hessian}
+\end{equation}
+于是定义
+\begin{equation}
+ \mathcal S(d,s)=\frac2\beta\sum_j
+ (J_Q^{\mathsf T}a)_j\left((J_Q^{-1}d)_j\right)^3,
+ \label{eq:root-shape}
+\end{equation}
+便有 \(\mathcal S=d^{\mathsf T}\mathcal E_{dd}d\)。所有人口和耦合同时缩放时能量为三次齐次函数。对 Euler 恒等式再微分，得到
+\begin{equation}
+ \boxed{\ s^2\mathcal E_{ss}-4s\mathcal E_s+6\mathcal E=\mathcal S.\ }
+ \label{eq:root-euler-shape}
+\end{equation}
+因此，若固定人口能量在零点解析，形状函数也必须解析。为了证明非解析性，研究形状函数已经足够；没有必要先积分这条微分方程，也不需要任意选择两个积分常数。
+
+
+\section{规范形状的首跳跃与非解析性}
+\label{sec:nonanalytic}
+
+本节以式 \eqref{eq:ind-number-leading} 的一致人口跳跃为条件，给出形状函数与非解析性的后续推导。本文所称跳跃，是中心方向分别为正、负直角的两个零极点普通 Borel 和解析延拓到正实轴附近后的差，上扇区减下扇区。所有首项的共同相位随此选择固定。这里不额外断言 Borel 变换在正实轴两岸整条射线上的边界性质；这种更强的断言不是非解析性反证的必要条件。
+
+\subsection{规范变量中没有耦合对数}
+令
+\begin{equation}
+ a_l=\frac{l-1}{\pi},\qquad
+ C_l^0=\frac{l\log l-(l-1)(1+\log(2\pi))}{\pi},
+ \label{eq:root-core-constants}
+\end{equation}
+并取
+\begin{align}
+ b_a&=2\bar Q_a,\qquad B_a=C_{l_a}^0-a_{l_a}\log b_a,\\
+ Q_a&=\bar Q_a+\frac s2
+ \left(a_{l_a}\log s+B_a+S_a(s,v)\right).
+ \label{eq:root-canonical}
+\end{align}
+人口约束在零点的规范中心是
+\begin{equation}
+ S_{a,0}=-\frac1\pi\sum_{b\ne a}l_b\log R_{ab},\qquad
+ R_{ab}=\frac{v_a+v_b}{|v_a-v_b|}.
+ \label{eq:root-center}
+\end{equation}
+零扇区的修正函数属于普通一阶 Gevrey--Borel 类，且在人口的一个固定复邻域上一致。由于平台长度固定，系数 \(a_{l_a}\) 与人口无关，因此
+\begin{align}
+ Q_{a,v}&=\bar Q_{a,v}+\frac s2(B_{a,v}+S_{a,v}),\\
+ Q_a-sQ_{a,s}&=\bar Q_a-\frac{a_{l_a}}2s-\frac{s^2}{2}S_{a,s}.
+ \label{eq:root-log-cancellation}
+\end{align}
+两式中都没有耦合对数。人口微分的 Cauchy 界、矩阵求逆和
+\(s^2\partial_s\) 保持该类，所以式 \eqref{eq:root-shape} 的零扇区是普通幂级数的实际 Borel 和。
+
+\paragraph*{共同形式级数的识别引理。}
+固定严格人口区域中的一点，并取充分小的复人口多圆盘。在正实轴附近的一个闭子扇形中，各作用量的实部具有统一正下界。完整极点逆的实际有界性、人口方程的局部可逆性和指数代入因而给出
+\begin{equation}
+ \|Q^{\mathrm{phys}}-Q^{0,\pm}\|
+ \le C|s|^{-N_0}\exp(-A_*/|s|),
+ \qquad A_*>0.
+ \label{eq:root-uniform-flat}
+\end{equation}
+在较小人口多圆盘上作 Cauchy 估计，同样的平坦界保持于任何固定阶人口导数。于是两个零极点 Jacobian 及由它们定义的形状，与物理形状具有相同的所有有限阶渐近系数。另一方面，前面已经得到开角大于半周的上下耦合扇区及统一 Gevrey 余项。Watson--Nevanlinna 识别使两个零极点形状分别成为这一个共同形式级数在方向
+\(\pi/2\) 和 \(-\pi/2\) 的普通 Borel 和。以下计算的差是这两个和在正实轴附近的解析延拓差。
+
+这三个环节必须共同使用。仅有两个函数相差平坦量，并不能说明共同形式级数发散。若该级数收敛，则它在上述两个方向的 Borel 和都等于同一个收敛解析芽；解析延拓的唯一性迫使二者在正实轴附近相同。因此本文只要证明这个确定的延拓差非零，便得到所需矛盾。
+
+\subsection{从标量留数得到矩阵首项}
+对于长度至少为二的平台，定义
+\begin{equation}
+ \lambda_a=\frac{2\pi}{l_a},\qquad
+ \nu_a=2-\frac2{l_a},\qquad
+ A_a=\frac{4\pi^2v_a}{l_a},\qquad
+ q_a=e^{-2\lambda_aQ_a/s}.
+ \label{eq:root-actions}
+\end{equation}
+标量第一极点强度及相应质量常数是
+\begin{equation}
+ R_{\Phi,l}=\frac{2\pi l^{-2+2/l}e^{-2+2/l}}
+ {\Gamma(1-1/l)^2}>0,\qquad
+ C_{D,l}=\frac{2R_{\Phi,l}}{\lambda_l}.
+ \label{eq:root-residue}
+\end{equation}
+长度为一的核心没有这一极点。有限块归纳给出的累计人口首跳跃及其规范参数导数为
+\begin{align}
+ \Delta D_a&=-\frac{2\pi i\beta C_{D,l_a}}{\lambda_a}
+ sq_a+O\left(s^2\sum_bq_b\right),\\
+ \Delta J_Q&=4\pi i\beta\sum_a C_{D,l_a}q_a
+ (e_a-e_{a-1})e_a^{\mathsf T}
+ +O\left(s\sum_aq_a\right),\qquad e_0=0.
+ \label{eq:root-number-jump}
+\end{align}
+求和只对有第一核心极点的平台进行。提取显式指数之后，余项在固定规范参数多圆盘内全纯；再用
+\(s\partial_{Q_a}=2\partial_{S_a}\) 得到第二式。这里没有对未经控制的逐点小量作微分。
+
+自由簇人口 Jacobian 为
+\begin{equation}
+ J_0=\frac1\pi(I-U),\qquad
+ (J_0^{\mathsf T}a)_a=\frac{\beta l_a}{\pi},\qquad
+ J_0^{-1}d=\bar Q,
+ \label{eq:root-free-jacobian}
+\end{equation}
+其中 \(U\) 为上移矩阵。将一个秩一扰动代入形状函数并线性化，得到
+\begin{equation}
+ \Delta\mathcal S_a=-4l_a\bar Q_a^3\Delta J_{aa}.
+ \label{eq:root-shape-linearization}
+\end{equation}
+验证时，人口守恒列 \(e_a-e_{a-1}\) 经自由 Jacobian 的逆后只留下第 \(a\) 个坐标；对三次项求导给出三倍项，与 Jacobian 系数本身的变分相减，留下上式。分别施加两侧人口约束只移动端点一个
+\(O(s\sum_bq_b)\) 的量；自由形状对规范修正参数的导数为零，所以这不改变首项。
+
+代入规范中心，得到完整正实轴指数前因子
+\begin{equation}
+ q_a\sim
+ \frac{e^{\nu_a}(4\pi^2v_a)^{\nu_a}}{l_a^2}
+ \left(\prod_{b\ne a}R_{ab}^{2l_b/l_a}\right)
+ s^{-\nu_a}e^{-A_a/s}.
+ \label{eq:root-q-prefactor}
+\end{equation}
+因此每个平台的首形状贡献为
+\begin{equation}
+ \boxed{\displaystyle
+ \Delta\mathcal S_a\sim
+ -\frac{16i\pi^3v_a^3 A_a^{\nu_a}}
+ {\Gamma(1-1/l_a)^2}
+ \left(\prod_{b\ne a}R_{ab}^{2l_b/l_a}\right)
+ s^{-\nu_a}e^{-A_a/s}.}
+ \label{eq:root-final-residue}
+\end{equation}
+系数除共同非零相位外严格为正。
+
+\subsection{所有共振情形中的首项都不会消失}
+先选最小作用量，再在同作用量的平台中选最大长度。这个平台唯一：若作用量和长度都相同，人口也相同，与不同平台的严格次序矛盾。同作用量但长度较小的平台具有较弱的幂次；作用量更大的平台及至少两个非零极点变量的乘积具有更强的指数衰减。余项还多带至少一阶小参数。因此式 \eqref{eq:root-final-residue} 中选出的系数无法被其他项抵消。
+
+假设物理能量在零点解析。式 \eqref{eq:root-euler-shape} 使物理形状也解析，其 Taylor 级数必须等于零扇区的普通系数。一条收敛幂级数在方向正、负直角的普通 Borel 和均等于同一个解析芽，其向正实轴附近的延拓差为零，与刚得到的非零首跳跃矛盾。这将证明任何包含重复正人口的配置均不解析。由于式 \eqref{eq:ind-number-leading} 的多层两侧比较及统一余项尚未补全，本段是条件论证，不是一般情形的定理。
+
+这一步只用实际零扇区、物理全有限阶匹配和非零首跳跃。没有把指数级数的形式出现当作证明，也没有假定一般多块的完整指数展开在强范数中普通可和。
+
+
+\section{严格不等人口的解析拼接}
+\label{sec:strict}
+
+为使分类的另一方向自足，本节给出固定严格端点间隔下的局部算子证明。此时所有活跃标号连续，所有创新长度均为一。它只构造零点附近的解析芽，不声称存在对全部人口、全部耦合通用的两个物理 Fredholm 系统之间的映射。
+
+令 \(t=s/2\)，在严格嵌套区间间选取一组固定复管状邻域。取小参数，使所有有限次虚平移都留在相应邻域内。定义
+\begin{equation}
+ (K_tf)(x)=f(x+it)+f(x-it),\qquad
+ C_k(t)f=\int_{-Q_k}^{Q_k}P_t(x-y)f(y)\,dy.
+ \label{eq:root-local-poisson}
+\end{equation}
+后一个算子只在下一个严格较小的复邻域中取值。Cauchy 积分的两个近实轴极点给出真实解析延拓及反射关系
+\begin{equation}
+ C_k(-t)=K_t-C_k(t),\qquad C_k(0)f=f.
+ \label{eq:root-poisson-reflection}
+\end{equation}
+外部双腿
+\begin{equation}
+ E_k(t)=\chi_{k+1}P_t(1-\chi_k)P_t\chi_{k+1}
+ \label{eq:root-even-exterior}
+\end{equation}
+由固定空间间隔给出偶全纯的二阶小量。这里泊松积分的延拓是由留数定义的解析算子，不是把负宽度核在原实积分中机械代入。
+
+为明确上述解析函数空间，可以在固定严格端点附近取
+\[
+ D_j=\{z:\operatorname{dist}(z,[-\bar Q_j,\bar Q_j])
+                   <(r-j+1)\eta\},
+ \qquad X_j=H^\infty(D_j),
+\]
+其中可明确取
+\[
+ \delta_0=\min\{\bar Q_r,\bar Q_1-\bar Q_2,\ldots,
+                         \bar Q_{r-1}-\bar Q_r\},
+ \qquad 0<\eta<\frac{\delta_0}{16r}.
+\]
+当只有一行时，该最小值仅含第一项。端点取
+\(|Q_j-\bar Q_j|<\eta/8\)，且 \(|t|<\eta/8\)。
+因而较小复邻域不会伸到较大区间的端点，对数分支与外部核始终保有固定距离。从第 \(j\) 行到第 \(j+d\) 行出现的至多 \(d\) 次虚平移也都在固定较大邻域内，所有积分路径留在相应定义域中。
+
+对 \(f\in X_j\)，定义在严格内区解析的函数
+\[
+ H_{j,f}(z)
+ =\int_{-Q_j}^{Q_j}\frac{f(y)-f(z)}{z-y}\,dy
+   +f(z)\log\frac{Q_j+z}{Q_j-z}.
+\]
+积分的表观奇点可去；对数取实内区的分支并作局部延拓。Poisson 积分的实际延拓是
+\[
+ C_j(t)f(x)
+ =\frac{f(x+it)+f(x-it)}2
+   +\frac{H_{j,f}(x-it)-H_{j,f}(x+it)}{2\pi i}.
+\]
+对正实参数和实内点它等于原积分；作为
+\(X_j\) 到 \(X_{j+1}\) 的算子，它在参数原点全纯。这同时证明
+\[
+ C_j(-t)=K_t-C_j(t)
+\]
+及所有需要的整数宽度递推。对整数 \(d\geq1\)，若 \(C_{j,d}\) 表示宽度 \(dt\) 的同一内区积分，则
+\[
+ C_{j,d}=U_{d-1}C_j-U_{d-2}.
+\]
+
+外部来源的移位恒等式不涉及任何分布的对角项。具体地，
+\[
+ P_t(x+it-z)+P_t(x-it-z)=P_{2t}(x-z)
+\]
+在 \(x\) 位于严格内区、\(z\) 位于旧外区时是普通有理函数的恒等式。因此，若
+\(R_j=P_tW_{j-1}P_t\) 的旧协方差双侧支撑于旧外区，则
+\[
+ P_t^dR_j=U_dR_j
+\]
+在所用内复邻域中精确成立。这些全线卷积恒等式先对正实参数建立，再按内区解析核作延拓；并不把全线负宽度 Poisson 卷积当作有界算子使用。对于 Schur 核
+\(H_j=R_j(I+R_j)^{-1}\)，先把它写成
+\[
+ H_j=R_j-R_j\chi_j(I+\chi_jR_j\chi_j)^{-1}\chi_jR_j
+\]
+的双变量解析核。夹在两个区间投影中的逆只作用于当前区间；在非实参数处，其含义是当前解析核的 Neumann 逆，不额外假定一个全线解析逆。再对两个变量分别应用相同恒等式，便得到两个 Riccati 递推；这里不把虚平移的形式转置移过端点积分。
+
+外部双腿在这些固定域中具有一致 \(O(t^2)\) 核范数。有限递推于是给出
+\(R_j=O(t^2)\)；缩小参数圆盘后，全部
+\((I+R_j)^{-1}\) 的 Neumann 级数在相应核空间中实际收敛，并与端点参数一起全纯。这补足了反射论证所需的 Banach 空间与半径条件。
+
+
+\subsection{两个 Schur 递推的反射}
+吸引侧和排斥侧分别写成单位对角 Schur 核的修正。记
+\begin{equation}
+ S_k^{\mathrm A}=I+R_k^{\mathrm A},\qquad
+ S_k^{\mathrm R}=I+R_k^{\mathrm R},\qquad
+ H_k^{\epsilon}=R_k^{\epsilon}(I+R_k^{\epsilon})^{-1}.
+ \label{eq:root-strict-pivots}
+\end{equation}
+初始修正为零。吸引侧的全线创新为恒等算子，排斥侧的三对角系统对角分别为 \(I\) 和 \(I+P_t^2\)，邻边为 \(-P_t\)。直接 Schur 消元得到
+\begin{align}
+ R_{k+1}^{\mathrm A}
+ &=E_k+(K_t-C_k)H_k^{\mathrm A}(K_t-C_k)^{\mathsf T},\\
+ R_{k+1}^{\mathrm R}
+ &=E_k+C_kH_k^{\mathrm R}C_k^{\mathsf T}.
+ \label{eq:root-strict-riccati}
+\end{align}
+第一式可由外部残余协方差验证。对内点和旧外区点，二者有固定正间隔，因而可以直接在有理核中计算
+\begin{equation}
+ P_t(x+it-z)+P_t(x-it-z)=P_{2t}(x-z).
+ \label{eq:root-exterior-shift}
+\end{equation}
+这里不穿越对角线，也没有遗漏恒等算子留数。当前修正的每条外部腿均起源于更外面的区间，所以在内复邻域中一次全线泊松卷积等于 \(K_t\) 作用；减去本区间积分后即留下 \(K_t-C_k\)。第二式使用
+\(P_t^2=P_t\chi_kP_t+P_t(1-\chi_k)P_t\)
+及通常三对角 Schur 公式。
+
+全部运算发生在有限组固定嵌套的解析函数空间之间。二阶小量保证逆算子的 Neumann 展开全纯；有限递推没有无限层数损失。由反射式归纳得
+\begin{equation}
+ S_k^{\mathrm A}(-t)=S_k^{\mathrm R}(t).
+ \label{eq:root-pivot-reflection}
+\end{equation}
+
+\subsection{下三角因子和源变换}
+设 Chebyshev 多项式按下式归一化：
+\begin{equation}
+ U_0=1,\quad U_1=K_t,\quad
+ U_{d+1}=K_tU_d-U_{d-1},\qquad U_{-1}=0.
+ \label{eq:root-chebyshev}
+\end{equation}
+令下三角矩阵 \(V\) 的第 \(i,j\) 项为 \(U_{i-j}\)。其逆为
+\begin{equation}
+ T=V^{-1}=I-K_tJ+J^2.
+ \label{eq:root-source-transform}
+\end{equation}
+为验证两个消元因子的关系，只须计算吸引侧第 \(j\) 列的第 \(d\) 个下对角块。外部来源使其满足同一二阶递推，且第一块为
+\(K_t-(K_t-C_j)(S_j^{\mathrm A})^{-1}\)。因此一般项为
+\begin{equation}
+ (L_{\mathrm A})_{j+d,j}
+ =U_d-U_{d-1}(K_t-C_j)(S_j^{\mathrm A})^{-1}.
+ \label{eq:root-attractive-lower}
+\end{equation}
+排斥侧消元因子只有第一个下对角块
+\(-C_j(S_j^{\mathrm R})^{-1}\)。应用反射式即得
+\begin{equation}
+ L_{\mathrm A}(-t)=V L_{\mathrm R}(t).
+ \label{eq:root-lower-reflection}
+\end{equation}
+因而对解析源的前向 Schur 双线性配对，有
+\begin{equation}
+ \mathcal Q_{\mathrm A}(-t;f,g)
+ =\mathcal Q_{\mathrm R}(t;Tf,Tg).
+ \label{eq:root-bilinear-reflection}
+\end{equation}
+这是先变换前向源再逐个配对相同 Schur 核的恒等式；不需要把虚平移的形式转置跨过有限区间积分，从而不遗漏端点项。
+
+对本文所需的三类源，变换可以显式计算：
+\begin{align}
+ T(m\beta)_{m\ge1}&=\beta e_1,\\
+ T\bigl((m-i+1)_+\bigr)_{m\ge1}&=e_i,\\
+ T\left(mx^2-\frac{m(m^2-1)t^2}{3}\right)_{m\ge1}
+ &=x^2e_1.
+ \label{eq:root-three-sources}
+\end{align}
+前两式是常数序列的二阶差分；第三式还使用
+\(K_tx^2=2x^2-2t^2\)。第二类源的吸引侧人口为排斥侧各行所需的累计人口：
+\begin{equation}
+ N_i^{\mathrm A}=\sum_m(m-i+1)_+d_m
+ =\sum_{j\ge i}p_j,
+ \qquad N_i^{(0)}=\frac1\pi\sum_{j\ge i}Q_j.
+ \label{eq:root-repulsive-numbers}
+\end{equation}
+其自由端点 Jacobian 是对角线非零的上三角矩阵。第三类源同时包含吸引束缚项，所以能量也随同一变换拼接。
+
+吸引侧的前向配对、人口与能量在端点和有符号小参数中全纯。自由人口 Jacobian 可逆，通常解析隐函数定理给出固定人口端点的真实收敛解析芽。式 \eqref{eq:root-bilinear-reflection} 与三类源恒等式使这个解析芽在另一侧等于物理排斥分支。因此严格不等正人口的固定人口能量跨零实解析。这建立了分类目标的严格不等人口方向；上一节的反向论证仍是候选证明。
+
+
+\paragraph*{排斥物理解的自由端点。}
+下面给出把局部解析芽识别为排斥物理解的一种直接接口。临时以
+\(i=0,\ldots,\kappa-1\) 编号，其中首行为电荷行，并写
+\[
+ N_i=\sum_{j=i+1}^{\kappa}p_j,\qquad N_\kappa=0,
+ \qquad
+ \mu_i=\chi_i r_i,\qquad \nu_i=(1-\chi_i)r_i.
+\]
+物理 Bethe 分支的粒子与空穴密度非负。自旋行的全线方程为
+\[
+ r_i=P_t(\mu_{i-1}+\mu_{i+1})-P_{2t}\mu_i,
+ \qquad 1\leq i\leq\kappa-1.
+\]
+因此这些行可积，其空穴质量是
+\[
+ H_i=\int\nu_i
+     =N_{i-1}-2N_i+N_{i+1}
+     =p_i-p_{i+1}>0.
+\]
+电荷方程给出 \(Q_0\leq\pi N_0\)，所以电荷粒子测度一致紧。
+
+令
+\[
+ \widehat S_t(\xi)=\frac1{2\cosh(t\xi)},\qquad
+ D_t=P_tS_t.
+\]
+其实际核为
+\[
+ S_t(x)=\frac1{4t\cosh(\pi x/(2t))},
+ \qquad D_t=P_t*S_t.
+\]
+二者为非负卷积核，质量均为二分之一，并在
+\(t\to0\) 时趋于相应的 Dirac 质量。自旋方程等价于
+\[
+ \mu_i+\nu_i
+ =S_t(\mu_{i-1}+\mu_{i+1})+D_t\nu_i.
+\]
+对任意趋零序列抽取各非负测度的模糊极限，并把损失于无穷远的粒子、空穴质量分别记为 \(v_i,w_i\)。近似恒等核的收敛给出
+\[
+ 2v_i+w_i=v_{i-1}+v_{i+1},
+ \qquad v_0=v_\kappa=0.
+\]
+乘以 \(\sin(i\pi/\kappa)\) 后求和，得到
+\[
+ \sum_{i=1}^{\kappa-1}
+ \left[
+ 2\left(1-\cos\frac{\pi}{\kappa}\right)v_i+w_i
+ \right]\sin\frac{i\pi}{\kappa}=0.
+\]
+所有项非负，故全部逃逸质量为零。若任一自旋端点趋于无穷，其正空穴质量便全部逃逸，矛盾。因此全部端点一致有界。
+
+这个步骤所用的压缩下界可以直接证明。令 \(J\) 为
+\(\kappa\) 维下移矩阵，在
+\(L^2(\mathbb R)^\kappa\) 上令 \(\Pi\) 为各行区间的正交投影。全线排斥算子为
+\[
+ \mathcal B_t=(I-P_tJ)(I-P_tJ^{\mathsf T}).
+\]
+由于 \(J^\kappa=0\)、\(\|J\|\leq1\) 且
+\(\|P_t\|_{2\to2}\leq1\)，
+\[
+ (I-P_tJ^{\mathsf T})^{-1}
+ =\sum_{h=0}^{\kappa-1}P_t^h(J^{\mathsf T})^h,
+ \qquad
+ \bigl\|(I-P_tJ^{\mathsf T})^{-1}\bigr\|\leq\kappa.
+\]
+故对任意平方可积向量，
+\[
+ \langle f,\mathcal B_tf\rangle
+ =\|(I-P_tJ^{\mathsf T})f\|_2^2
+ \geq\kappa^{-2}\|f\|_2^2.
+\]
+把压缩实现为共同空间上的算子后，
+\[
+ \mathfrak B_{t,Q}=I-\Pi+\Pi\mathcal B_t\Pi
+ \geq\kappa^{-2}I.
+\]
+源为 \(\beta\chi_0e_0\)，其范数至多
+\(\beta\sqrt{2\pi N_0}\)。因此区间内密度向量满足
+\[
+ \|\mu\|_2\leq\kappa^2\beta\sqrt{2\pi N_0},
+ \qquad
+ Q_i\geq\frac{\pi N_i^2}{\kappa^4N_0}>0.
+\]
+正人口因而排除端点趋零。现在可像吸引侧一样，在共同空间上对区间投影与压缩算子作强极限。具体而言，投影与 Poisson 算子的强收敛以及上述统一逆界，通过
+\[
+ A_n^{-1}-A^{-1}=A_n^{-1}(A-A_n)A^{-1}
+\]
+给出逆的强收敛；源也在平方可积范数中收敛。端点已有共同紧支撑，所以人口积分随密度的强收敛一起收敛。
+
+设一个端点子列的极限仍记为 \(Q_i\)，并令
+\[
+ R_i=\min_{0\leq j\leq i}Q_j.
+\]
+零点三对角方程在给定位置只有与电荷行相连的连续行段有源；若这个行段止于第 \(m\) 行，其解为
+\((m-i+1)\beta\)。因此
+\[
+ \mu_i(x)=\beta\sum_{j=i}^{\kappa-1}
+          \mathbf1_{\{|x|<R_j\}},
+ \qquad
+ N_i=\frac1\pi\sum_{j=i}^{\kappa-1}R_j.
+\]
+于是 \(R_i=\pi p_{i+1}\)。严格人口次序使这些最小值严格递减，迫使
+\[
+ Q_i=R_i=\pi p_{i+1}.
+\]
+任何排斥物理解都进入前述自由端点的隐函数邻域，其局部唯一性便识别了反射构造的解析芽。这个识别不需要另外假设一个全耦合的吸引--排斥算子等价。
+
+
+\section{核验、范围与依赖}
+\label{sec:scope}
+
+\subsection{可直接检验的特例}
+设两个不同人口值分别为 \(v_1>v_2>0\)，并记
+\(R=(v_1+v_2)/(v_1-v_2)\)。对于活跃标号
+\(\{2,3\}\)，只有外部长度为二的核心有内禀首极点，所得形状首项是
+\begin{equation}
+ \Delta\mathcal S\sim
+ -32i\pi^4v_1^4R\,s^{-1}e^{-2\pi^2v_1/s}.
+ \label{eq:root-example23}
+\end{equation}
+对于活跃标号 \(\{2,4\}\)，两个创新长度均为二，内部人口较小的块主导：
+\begin{equation}
+ \Delta\mathcal S\sim
+ -32i\pi^4v_2^4R^2\,s^{-1}e^{-2\pi^2v_2/s}.
+ \label{eq:root-example24}
+\end{equation}
+对于 \(\{1,3\}\)，同一公式给出内部人口的第四次幂，人口比因子的次数为一。这与独立的双块直接消元一致。
+
+使用高阶 Gauss 求积对若干两块和三块系统作过有限数值检查，其作用仅是检验规范中心中的系数与归一化。分类结论、阶数和非零系数不依赖这些数值检查。
+
+\subsection{本文结论的准确边界}
+本稿的分类目标是固定有限组分、固定人口的零耦合实解析性。严格不等人口一向与其物理分支拼接不依赖一般多平台求和。重复正人口的一向仍待补齐本稿式 \eqref{eq:ind-number-leading} 和式 \eqref{eq:root-number-jump} 的统一侧向比较，以及共同 Banach 空间内的求和闭合。一般部分平衡能量的任意阶光滑性，以及一般多块完整指数展开的普通 Borel 可和性，均未列入主命题。尤其是下式的齐次次数不能凭空删除：
+\begin{equation}
+ s^2f''-4sf'+6f=0,\qquad
+ f(s)=c_2s^2+c_3s^3.
+ \label{eq:root-resonances}
+\end{equation}
+本文只使用这一微分算子的正向作用：能量解析必然使形状解析。因此不需要处理反向积分可能出现的共振项，也不把未使用的更强目标写成已经证明的结论。
+
+全部多块普通 Borel 断言限于零极点族。独立非零极点参数族仅在所列强范数中有界并全纯；实际指数代入只在正实轴附近的衰减扇区进行。两者的范围在证明中始终分开。
+
+\subsection{引用和外部定理假设}
+本文的模型方程采用 Takahashi 及 Guan--Ma--Wilson 的标准热力学形式。余弦双曲源的 Wiener--Hopf 原始恒等式与 Bajnok--Balog--Vona 的对应公式一致；本稿给出相应余项、普通 Borel 识别和多块估计的候选论证，不使用其一般重求和假设。局部 Borel 隐函数步骤在正文以卷积收缩完成，因此也不把一个有限隐变量邻域冒充某个要求整函数变量的定理假设。
+
+本次没有引入 OpenAI、Anthropic 或其他 AI 成果中的额外默认引理。经典的 Gamma 恒等式、解析隐函数定理、Cauchy 估计与 Banach 不动点原理照通常数学意义使用。零极点算子并不被假定仍是原物理 Fredholm 方程的精确逆；物理恒等式先传递到共同形式系数，再由普通 Borel 运算保持。
+
+\section*{修订说明}
+原稿与勘误随稿归档。原式 (57) 和 (59) 分别对应本稿式 \eqref{sc:tailmass} 和 \eqref{sc:massfinitepart}，前者区分完整物理解与零极点辅助解，后者改由单零矩给出；双腿估计处采用带额外频率零点的实际源界；排斥侧零耦合公式使用压缩粒子密度。未将未核实的多层比较或算子值 Borel 步骤标作已解决。具体反例和复核脚本见随稿支撑材料。
+
+\section*{参考文献}
+\begin{enumerate}
+\item M. Takahashi, \emph{Many-Body Problem of Attractive Fermions with Arbitrary Spin in One Dimension}, Progress of Theoretical Physics 44 (1970), 899--904. \url{https://doi.org/10.1143/PTP.44.899}. 用于任意有限组分吸引侧热力学积分方程的模型依据。
+\item X.-W. Guan, Z.-Q. Ma and B. Wilson, \emph{1D multicomponent Fermions with delta function interaction in strong and weak coupling limits: $\kappa$-component Fermi gas}, Physical Review A 85 (2012), 033633. \url{https://arxiv.org/abs/1201.4629}. 用于多组分 Fredholm 体系与物理人口归一化；本文的有限平台分类并非引用该文的既成结论。
+\item Z. Bajnok, J. Balog and I. Vona, \emph{The complete trans-series for conserved charges in integrable field theories}, arXiv:2501.16435v2 (2025). \url{https://arxiv.org/html/2501.16435v2}. 采用其精确 Fourier 投影与双线性矩恒等式；其一般重求和假设不作为本文前提。
+\item N. Nikolaev, \emph{Gevrey asymptotic implicit function theorem}, L'Enseignement Mathématique 70 (2024), 251--282. \url{https://doi.org/10.4171/LEM/1061}. 普通 Borel 识别的标准条件见附录 A.1.3 与 A.2.3；本文的局部隐函数步骤由正文卷积收缩证明。
+\end{enumerate}
+\end{document}
