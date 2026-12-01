@@ -1,0 +1,338 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage[hidelinks,pdfauthor={Xiuzhi Yang},pdftitle={Zero-Coupling Analyticity of One-Dimensional Multicomponent Fermi Gases with Distinct Densities}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\A}{\mathrm A}
+\newcommand{\R}{\mathrm R}
+\title{Zero-Coupling Analyticity of One-Dimensional\\
+Multicomponent Fermi Gases with Distinct Densities}
+\author{Xiuzhi Yang}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the thermodynamic Bethe--Fredholm description of a one-dimensional
+multicomponent Fermi gas with contact interactions, we study the ground-state
+energy density at fixed component populations. When the positive component
+densities are pairwise distinct, the physical attractive and repulsive
+branches share a convergent real-analytic germ at zero coupling. The proof
+uses the fixed separation of the free rapidity endpoints, a local reflection
+identity for the Poisson kernel, and finite Schur elimination. The same
+reflection maps the population and energy sources, including the attractive
+binding term. We do not prove the converse for repeated positive densities.
+\end{abstract}
+\noindent\textbf{Keywords:} one-dimensional Fermi gas; Bethe Ansatz;
+weak coupling; analyticity; Schur complement.
+
+\section{Statement and scope}
+We use the Hamiltonian convention
+\[
+ H=-\sum_{i=1}^N\partial_{x_i}^2+
+       2c\sum_{i<j}\delta(x_i-x_j)
+\]
+and study the energy per unit length on the thermodynamic ground-state
+branches specified by the standard integral equations
+\cite{takahashi-a,guan}. Empty components can be dropped. Write the
+remaining densities as \(p_1>\cdots>p_\kappa>0\), and
+\(\beta=(2\pi)^{-1}\). The one-component case is free for all \(c\).
+\begin{theorem}\label{thm:main}
+For a fixed finite number of components and fixed pairwise distinct
+positive component densities, the attractive and repulsive Bethe--Fredholm
+ground-state energy densities agree, on their respective sides of zero,
+with a single real-analytic function on a neighborhood of \(c=0\).
+Its value at zero is \(\pi^2\sum_{i=1}^\kappa p_i^3/3\).
+\end{theorem}
+Takahashi treated the two-component case at nonzero magnetization
+\cite{takahashi-2}. Guan, Ma, and Wilson derived the multicomponent
+weak-coupling equations and their leading energy expansion \cite{guan}.
+Matching leading terms is not enough to establish a common convergent
+germ. Our argument addresses the fixed, strictly ordered case without
+requiring uniformity as two positive densities approach each other.
+
+\section{Bethe--Fredholm equations and their free endpoints}
+For \(t>0\), write \(P_t(x)=t/[\pi(t^2+x^2)]\) for the Poisson kernel, and
+also write \(P_t\) for convolution with it. Its Fourier multiplier is
+\(e^{-t|\xi|}\). Let \(P=P_t\); convolution powers are denoted by \(P^d\),
+with \(P^0=I\). We use \(t=|c|/2\).
+Let \(\chi_j\) be multiplication by the indicator of \([-Q_j,Q_j]\)
+and \(\Pi=\operatorname{diag}(\chi_j)\). Let \(J\) be the \(\kappa\)-row
+down-shift matrix and \(e_j\) the \(j\)th coordinate vector; row numbering
+starts at one.
+
+On the attractive side let \(d_j=p_j-p_{j+1}\), where
+\(p_{\kappa+1}=0\). The unknown \(\rho_j\) is the nonnegative density of
+length-\(j\) strings in its interval, extended by zero outside. The
+compressed equation has source \(a_j=j\beta\) and full-line operator
+\[
+ M=(I-PJ)^{-1}(I-PJ^{\mathsf T})^{-1},\qquad
+ M_{ij}=\sum_{h=1}^{\min(i,j)}P^{i+j-2h}.
+\]
+Indeed, the zero exponent is the diagonal identity and the other terms
+are the usual string-scattering kernels \cite{takahashi-a,guan}.
+The density constraints are \(\int\rho_j=d_j\); the energy density is the
+pairing of \(\rho\) with
+\[
+ f^{\rm en}_j(x)=jx^2-j(j^2-1)t^2/3 .
+\]
+Since \(\|I-PJ\|\le2\) on the full-line Hilbert space, \(M\ge I/4\).
+The same lower bound holds for its compression.
+Nonnegativity and the attractive equations give
+\[
+ 0\le\rho_j\le j\beta,\qquad
+ \frac{\pi d_j}{j}\le Q_j\le
+       \frac{\pi}{j}\sum_i\min(i,j)d_i .
+\]
+The upper bound follows by integrating the equation and replacing each
+nonnegative convolution integral by its full-line mass. Thus the endpoints
+belong to a compact subset of \((0,\infty)^\kappa\).
+
+On any endpoint-convergent subsequence as \(t\downarrow0\), realize the
+compression on the common space as \(I-\Pi+\Pi M\Pi\). The projections
+and full-line Poisson operators converge strongly, and the uniform
+inverse bound gives strong convergence of the inverses by the resolvent
+identity. The sources converge in \(L^2\); compact support then gives
+convergence of population integrals. At each position the compressed
+matrix is \((\min(i,j))\) on the rows covering that position. Its solution
+with source \(j\beta\) vanishes except at the largest occupied index,
+where it equals \(\beta\). Consequently at the limit
+\[
+ d_j=\pi^{-1}\max\{0,Q_j-\max_{i>j}Q_i\},
+\]
+where the empty maximum is zero. Since all \(d_j>0\), this gives strict
+nesting and the unique limits \(\bar Q_j=\pi p_j\).
+
+The repulsive operator is
+\[
+ \mathcal B=(I-PJ)(I-PJ^{\mathsf T});
+\]
+its diagonal entries are \(I,I+P^2,\ldots,I+P^2\) and its off-diagonal
+neighbors are \(-P\). Its compressed source is \(\beta e_1\). If
+\(\mu_i\) are the projected particle densities, their masses are
+\(N_i=\sum_{j\ge i}p_j\), with \(N_{\kappa+1}=0\); the energy is
+\(\int x^2\mu_1(x)\,dx\) \cite{guan}. We show that these physical
+endpoints also tend to \(\bar Q\); this step avoids assuming the
+required separation on the repulsive branch.
+
+For \(2\le i\le\kappa\) let \(\nu_i\) be the nonnegative hole density,
+supported outside the \(i\)th interval. The full spin-row equation is
+\[
+ \mu_i+\nu_i=P(\mu_{i-1}+\mu_{i+1})-P^2\mu_i,
+ \qquad \mu_{\kappa+1}=0.
+\]
+Integrating gives \(\int\nu_i=N_{i-1}-2N_i+N_{i+1}=p_{i-1}-p_i>0\).
+The charge equation and nonnegativity give \(Q_1\le\pi N_1\). Let
+\(S_t(x)=[4t\cosh(\pi x/(2t))]^{-1}\) and \(D_t=P_t*S_t\).
+Fourier transformation gives \(\widehat S_t=(2\cosh(t\xi))^{-1}\) and
+\[
+ \mu_i+\nu_i=S_t*(\mu_{i-1}+\mu_{i+1})+D_t*\nu_i .
+\]
+The two nonnegative kernels have mass \(1/2\) and shrink to the
+corresponding point mass. Along any sequence approaching zero, take
+vague limits and let \(v_i,w_i\) be the respective escaped masses of
+particles and holes. Testing against compactly supported continuous
+functions is valid since convolution by these kernels converges uniformly
+on each such test. Taking the total masses of the limiting equations
+and subtracting from the originals yields
+\[
+ 2v_i+w_i=v_{i-1}+v_{i+1},\qquad v_1=v_{\kappa+1}=0 .
+\]
+Weighting by \(\sin((i-1)\pi/\kappa)\) and summing gives
+\[
+ \sum_{i=2}^\kappa
+ [2(1-\cos(\pi/\kappa))v_i+w_i]\sin((i-1)\pi/\kappa)=0 .
+\]
+All terms are nonnegative. If an endpoint escaped to infinity, its
+strictly positive hole mass would escape, a contradiction.
+
+Moreover \(\mathcal B\ge\kappa^{-2}I\) because
+\(\|(I-PJ^{\mathsf T})^{-1}\|\le\kappa\) by the finite geometric series.
+The compressed source norm is at most \(\beta\sqrt{2\pi N_1}\), so
+\(N_i\le\sqrt{2Q_i}\,\kappa^2\beta\sqrt{2\pi N_1}\); in particular
+the endpoints are bounded away from zero. The strong convergence
+argument on the common Hilbert space now applies. In the limiting
+diagonal-in-position equation let \(R_i=\min_{j\le i}Q_j\).
+At a given position only the contiguous run of present rows starting
+from the charge row has a source. If that run ends at row \(m\), its
+solution is \((m-i+1)\beta\) on row \(i\). This gives
+\[
+ \mu_i(x)=\beta\sum_{j\ge i}\mathbf 1_{\{|x|<R_j\}},
+ \qquad N_i=\pi^{-1}\sum_{j\ge i}R_j .
+\]
+Thus \(R_i=\pi p_i\), and strict decrease forces \(Q_i=R_i\).
+Every physical branch therefore enters the common separated neighborhood.
+
+\section{Reflection on separated intervals}
+For endpoints near \(\bar Q\), choose fixed nested complex tubes around
+\([-\bar Q_j,\bar Q_j]\) with radii \((\kappa-j+1)\eta\), where
+\[
+ 0<16\kappa\eta<\min\{\bar Q_\kappa,\bar Q_1-\bar Q_2,
+                       \ldots,\bar Q_{\kappa-1}-\bar Q_\kappa\}.
+\]
+Use endpoint changes and \(|t|\) smaller than \(\eta/8\), decreasing the
+radius when needed. This leaves positive distance from the endpoints of
+each larger interval and room for each finite chain of imaginary shifts.
+Let \(K_tf(x)=f(x+it)+f(x-it)\), and let \(C_j(t)f\) denote integration
+of \(P_t(x-y)f(y)\) over the \(j\)th interval evaluated in the next
+smaller tube. For a bounded holomorphic \(f\) on the larger tube define
+\[
+ H_{j,f}(z)=\int_{-Q_j}^{Q_j}\frac{f(y)-f(z)}{z-y}\,dy+
+ f(z)\log\frac{Q_j+z}{Q_j-z}.
+\]
+The apparent pole is removable and the logarithm is real on the real
+interior. Use straight segments for complex interval endpoints. The
+Plemelj formula, or a direct Cauchy-kernel decomposition after
+subtracting \(f(z)\), gives
+\[
+ C_j(t)f(x)=\frac{K_tf(x)}2+
+      \frac{H_{j,f}(x-it)-H_{j,f}(x+it)}{2\pi i}.
+\]
+This agrees with the integral for positive real \(t\); by Cauchy
+estimates in the larger tube it is holomorphic, as a bounded operator
+into the smaller tube, in \(t\) and in the endpoints. In particular
+\begin{equation}\label{eq:reflect}
+ C_j(0)=I,\qquad C_j(-t)=K_t-C_j(t).
+\end{equation}
+Here \(I\) includes restriction to the smaller tube. This is analytic
+continuation, not substitution of a negative width in a real
+convolution kernel.
+
+The exterior two-leg kernel
+\[
+ E_j=\chi_{j+1}P_t(1-\chi_j)P_t\chi_{j+1}
+\]
+is even and holomorphic with norm \(O(t^2)\) in the smaller tubes:
+the two legs are separated from their real exterior integration
+variable, with integrable decay at infinity. For complex endpoints
+the same conclusion follows by shifting the beginnings of the exterior
+rays locally, or subtracting short endpoint segments. For a leg with
+exterior source at \(z\),
+\begin{equation}\label{eq:legs}
+ P_t(x+it-z)+P_t(x-it-z)=P_{2t}(x-z)
+\end{equation}
+on the interior is an ordinary rational identity, away from its poles.
+Define \(U_{-1}=0\), \(U_0=I\), \(U_1=K_t\), and
+\(U_{d+1}=K_tU_d-U_{d-1}\). The same identity at integer multiples of
+\(t\) gives convolution by \(P^d\) on a leg originating outside the
+old interval as \(U_d\) applied to that leg. For a leg integrated
+against an interior source, the corresponding width-\(dt\) expression
+is \(U_{d-1}C_j-U_{d-2}\) for \(d\ge1\), by the two shifted
+Cauchy terms in the preceding formula. Each statement is understood
+between fixed tubes with sufficient room for the indicated number of shifts.
+
+\section{Finite Schur elimination and the source map}
+Write the pivots of the two compressed systems as
+\(S_j^\epsilon=I+R_j^\epsilon\) and
+\(H_j^\epsilon=R_j^\epsilon(S_j^\epsilon)^{-1}\),
+where \(\epsilon\in\{\A,\R\}\). The initial corrections are zero.
+For the attractive system, the full-line covariance \(M\) is that
+of the algebraic recursion \(Y_{j+1}=PY_j+\eta_{j+1}\) with
+identity innovation; this is notation for its Gram factorization,
+not a probabilistic assumption. At step \(j\) the unobserved
+covariance is obtained by subtracting the conditioning term
+\(\mathcal C_j\chi_j S_j^{-1}\chi_j\mathcal C_j\) from
+\(\mathcal C_j=I+P W_{j-1}P\), and is supported on the exterior.
+On that exterior it is the identity plus the exterior restriction
+of
+\[
+ R_j-R_j\chi_j(I+\chi_j R_j\chi_j)^{-1}\chi_j R_j .
+\]
+For interior arguments the latter expression represents \(H_j\) by a
+two-variable analytic kernel whose legs come from the old exterior.
+Applying \eqref{eq:legs} in each variable and subtracting the
+current interval integral hence gives
+\begin{equation}\label{eq:riccati}
+ R_{j+1}^{\A}=E_j+(K_t-C_j)H_j^{\A}(K_t-C_j)^{\mathsf T},
+ \qquad
+ R_{j+1}^{\R}=E_j+C_j H_j^{\R} C_j^{\mathsf T}.
+\end{equation}
+The repulsive formula follows directly from its tridiagonal Schur
+complement by splitting \(P^2=P\chi_jP+P(1-\chi_j)P\).
+Superscript \(\mathsf T\) on a two-leg expression indicates the same
+operation on the second kernel variable; no imaginary shift is
+passed through an endpoint integral. The inverse acts on the current
+interval. These finite recursions give \(R_j=O(t^2)\) in the analytic
+kernel norms, so the interval Neumann inverses converge uniformly
+after shrinking the disk, jointly in the endpoints. The only
+non-small operators in \eqref{eq:riccati} are bounded between the
+fixed nested tubes. It follows from \eqref{eq:reflect} that
+\(S_j^{\A}(-t)=S_j^{\R}(t)\).
+
+For completeness, the forward elimination factors also match. Let
+\(L_\A,L_\R\) be the unit lower-triangular factors in the two symmetric
+Schur decompositions. The conditional cross covariance from row
+\(j\) to row \(j+d\) on the attractive side is the restriction of
+\(P^d(I+R_j)\). Apply the two leg identities above to its identity part
+and its old-exterior part. The identity part contributes
+\(U_{d-1}C_j-U_{d-2}\); the other contributes \(U_dR_j\).
+Right multiplication by \(S_j^{-1}\) yields
+\[
+ (L_\A)_{j+d,j}
+ =U_d-U_{d-1}(K_t-C_j)(S_j^{\A})^{-1},\qquad d\ge1 .
+\]
+On the repulsive side only the first subdiagonal is nonzero,
+with entry \(-C_j(S_j^{\R})^{-1}\). Thus, with
+\(V_{ij}=U_{i-j}\) for \(i\ge j\) and zero otherwise,
+\[
+ L_\A(-t)=V L_\R(t),\qquad T:=V^{-1}=I-K_tJ+J^2 .
+\]
+If \(\mathcal Q_\epsilon(f,g)\) is the bilinear pairing with the inverse
+of the compressed system, compute it by forwarding each source through
+\(L_\epsilon^{-1}\) and pairing them separately by the pivot inverses.
+As analytic bilinear forms on the required sources,
+\begin{equation}\label{eq:Q}
+ \mathcal Q_\A(-t;f,g)=\mathcal Q_\R(t;Tf,Tg).
+\end{equation}
+No adjoint of an imaginary shift on a real interval is used in this
+argument.
+
+The relevant sources transform explicitly:
+\[
+ T(j\beta)_{j\ge1}=\beta e_1,\qquad
+ T((j-i+1)_+)_{j\ge1}=e_i,\qquad
+ T\left(jx^2-\frac{j(j^2-1)t^2}{3}\right)_{j\ge1}=x^2e_1 .
+\]
+The first two identities are second differences of constant spatial
+sources; the last uses \(K_t x^2=2x^2-2t^2\).
+The cumulative attractive populations tested by \((j-i+1)_+\)
+are \(\sum_{j\ge i}p_j\), with zero-coupling map
+\(N_i^{(0)}(Q)=\pi^{-1}\sum_{j\ge i}Q_j\) in the separated chamber.
+This map has an invertible triangular Jacobian. Holomorphy of the
+forward pairings and the analytic implicit function theorem give
+a unique convergent endpoint germ at fixed populations. Both physical
+branches enter its uniqueness neighborhood by Section~2, and
+\eqref{eq:Q} identifies their population and energy pairings after
+the signed change of parameter. This proves Theorem~\ref{thm:main}.
+At zero coupling the attractive densities equal \(\beta\) on
+\(Q_{j+1}<|x|<Q_j\), with \(Q_{\kappa+1}=0\); summing their contributions
+gives the stated free energy.
+
+\section{Boundary of the result}
+The proof requires a fixed separated endpoint neighborhood. It neither
+supplies a uniform radius of analyticity as the densities coalesce
+nor proves that repeated positive densities force nonanalyticity.
+The earlier working manuscript and audit materials are archived in the
+\href{https://github.com/HandsomeSteven666/multicomponent-fermi-gas-zero-coupling-analyticity}{companion repository}.
+Numerical checks there are supporting comparisons, not ingredients
+of Theorem~\ref{thm:main}.
+
+\paragraph{Disclosure.} ChatGPT assisted with the derivations.
+This manuscript has not been peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{takahashi-2} M. Takahashi, Ground State Energy of the One-Dimensional Electron System
+with Short-Range Interaction. I, \emph{Prog.
+Theor. Phys.} \textbf{44} (1970), 348--358.
+\href{https://doi.org/10.1143/PTP.44.348}{doi:10.1143/PTP.44.348}.
+\bibitem{takahashi-a} M. Takahashi, Many-Body Problem of Attractive
+Fermions with Arbitrary Spin in One Dimension, \emph{Prog. Theor. Phys.}
+\textbf{44} (1970), 899--904.
+\href{https://doi.org/10.1143/PTP.44.899}{doi:10.1143/PTP.44.899}.
+\bibitem{guan} X.-W. Guan, Z.-Q. Ma, and B. Wilson, One-dimensional
+multicomponent fermions with delta-function interaction in strong- and
+weak-coupling limits: \(\kappa\)-component Fermi gas, \emph{Phys. Rev. A}
+\textbf{85} (2012), 033633.
+\href{https://doi.org/10.1103/PhysRevA.85.033633}{doi:10.1103/PhysRevA.85.033633}.
+\end{thebibliography}
+\end{document}

@@ -1,33 +1,32 @@
-# Zero-Coupling Analyticity of One-Dimensional Multicomponent Contact Fermi Gases
+# Zero-Coupling Analyticity of One-Dimensional Multicomponent Fermi Gases with Distinct Densities
 
-**Xiuzhi Yang (杨修智)** · Revised working manuscript, December 2026
+**Xiuzhi Yang (杨修智)** · Research preprint, 1 December 2026
 
-[Read the manuscript (PDF)](manuscript.pdf) · [LaTeX source](manuscript.tex)
+- English: [PDF](analyticity-distinct-densities-en.pdf) · [LaTeX](analyticity-distinct-densities-en.tex)
+- 中文： [论文 PDF](analyticity-distinct-densities-zh.pdf) · [LaTeX](analyticity-distinct-densities-zh.tex)
+- [Source and finite algebra checks](analyticity-distinct-densities-source.zip)
 
-This manuscript studies the real analyticity of the ground-state energy at zero coupling for the thermodynamic Bethe–Fredholm system, with finitely many components and fixed component densities. **Proved result.** When all positive component densities are pairwise distinct, the fixed-population ground-state energy is real analytic at zero coupling.
+The manuscript treats the thermodynamic Bethe–Fredholm ground-state
+energy of the contact gas at fixed component densities. If the positive
+densities are pairwise distinct, the attractive and repulsive branches
+share one convergent real-analytic germ at zero coupling. The converse
+for repeated positive densities is **not proved**.
 
-**Open question addressed by the manuscript.** Does any repeated positive component density imply nonanalyticity at zero coupling? The general residue comparison across several density blocks and the uniform Borel estimates needed for this converse are not proved here.
+The two-component nonzero-magnetization case was treated by
+[Takahashi (1970)](https://doi.org/10.1143/PTP.44.348). The preprint
+distinguishes the full analytic germ from the multicomponent
+leading-order matching of [Guan, Ma and Wilson](https://doi.org/10.1103/PhysRevA.85.033633).
 
-**Disclosure:** ChatGPT assisted with the derivations. This manuscript has not been peer reviewed.
+ChatGPT assisted with the derivations. This manuscript has not been peer reviewed.
 
-## Relation to prior work
+## 中文摘要
 
-[Takahashi (1970)](https://doi.org/10.1143/PTP.44.348) treated the two-component case at nonzero magnetization. [Guan, Ma, and Wilson](https://arxiv.org/abs/1201.4629) derived the multicomponent weak-coupling expansion through the leading interaction term. The result presented here concerns an analytic germ common to the two physical branches for any fixed finite number of components with distinct positive densities.
-
-## Supporting material
-
-- [Download the complete supporting material](supporting-material.zip), including errata and an independent audit
-- Reproduction scripts and sample outputs (in the ZIP): numerical comparisons of the Fredholm discretization with scalar and transfer formulas, not a proof of the general theorem
-- Original manuscript snapshot (in the ZIP), preserved unchanged for comparison
-
-The revised manuscript incorporates local corrections to the physical tail moment, the auxiliary mass finite part, the low-frequency source bound, and the limiting particle density. The remaining arguments are marked as conditional in the text.
-
-## 中文说明
-
-**已证结论：** 对固定组分密度，只要所有正密度两两不同，基态能量就在零耦合处实解析。
-
-两组分且不等密度的情形已有[高桥实（1970）的先例](https://doi.org/10.1143/PTP.44.348)；本文论证针对任意固定有限组分。
-
-**本稿留下的开放问题：** 有重复正密度是否必然导致非解析？证明一般多平台情形仍需建立跨块留数比较和统一 Borel 估计。
-
+固定组分密度，且正密度两两不等时，吸引侧与排斥侧的基态能量密度
+在零耦合处具有同一个收敛的实解析延拓。本文不证明有重复正密度时的逆命题。
 使用了 ChatGPT 辅助推导，尚未经过同行评议。
+
+## Previous working manuscript
+
+[PDF](manuscript.pdf) · [LaTeX](manuscript.tex) · [Audit and original materials](supporting-material.zip).
+The archive documents the broader classification effort and its remaining
+gaps; the new standalone preprint presents only the distinct-density result.

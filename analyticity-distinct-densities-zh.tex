@@ -1,0 +1,428 @@
+
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK SC}[AutoFakeSlant=0.15]
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\setlength{\emergencystretch}{2em}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\contentsname}{目录}
+\usepackage{amsmath,amssymb,mathtools,bm,mathrsfs}
+\usepackage[margin=22mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,pdfauthor={Xiuzhi Yang},pdftitle={Zero-Coupling Analyticity of One-Dimensional Multicomponent Fermi Gases with Distinct Densities}]{hyperref}
+\usepackage{microtype}
+\setcounter{tocdepth}{2}
+
+\newtheorem{theorem}{定理}
+\title{组分密度两两不等时一维多组分费米气体的零耦合解析性}
+\author{Xiuzhi Yang（杨修智）}
+\date{2026年12月1日}
+\begin{document}
+\maketitle
+\begin{abstract}
+本文研究一维多组分接触费米气体的热力学 Bethe--Fredholm 方程。各正组分密度固定且两两不等时，证明吸引侧与排斥侧的基态能量密度在零耦合处具有同一个收敛的实解析延拓。证明利用自由端点间的正间隔、Poisson 核在内区的反射恒等式与有限次 Schur 消元。同一变换同时处理人口和能量源，其中包括吸引侧束缚能。本稿不证明有重复正密度时的逆命题。
+\end{abstract}
+\noindent\textbf{关键词：} 一维费米气体；Bethe Ansatz；弱耦合；实解析性；Schur 补。
+
+\section{命题与物理方程}
+采用标准热力学 Bethe--Fredholm 方程所确定的基态分支
+\cite{takahashi-a,guan}，并使用哈密顿量约定
+\[
+ H=-\sum_{i=1}^{N}\partial_{x_i}^2+2c\sum_{i<j}\delta(x_i-x_j).
+\]
+删去零密度分量，将其余组分密度记为
+\(p_1>\cdots>p_\kappa>0\)，并写 \(\beta=(2\pi)^{-1}\)。
+只有一个正密度时，模型退化为自由费米气体。
+\begin{theorem}\label{thm:main}
+对任意固定有限组分和固定的两两不等正组分密度，物理吸引分支与排斥分支
+在零耦合的两侧均为同一个实解析函数的限制。零耦合能量密度为
+\(\pi^2\sum_{i=1}^{\kappa}p_i^3/3\)。
+\end{theorem}
+高桥实已研究两组分非零磁化情形的解析延拓 \cite{takahashi-2}；
+Guan、Ma 与 Wilson 推导了多组分弱耦合展开的领先项 \cite{guan}。
+有限阶展开相接并不推出收敛的共同解析延拓。本文处理严格不等密度时的任意固定有限组分。
+令 \(p_{\kappa+1}=0\)，\(d_j=p_j-p_{j+1}>0\)。严格不等情形的活跃标号为
+\(I=\{1,\ldots,\kappa\}\)，所有创新长度 \(l_j\) 等于一。
+吸引侧写 \(s=-c>0\)；两侧均以 \(t=|c|/2\) 表示 Poisson 核的物理宽度。
+\subsection{吸引侧方程与自由端点}
+令
+\begin{equation}
+ P_t(x)=\frac{t}{\pi(t^2+x^2)},\qquad
+ \widehat P_t(\xi)=e^{-t|\xi|},\qquad
+ P=P_{s/2},\qquad C_l=\sum_{j=0}^{l-1}P^{2j},
+ \label{eq:root-poisson}
+\end{equation}
+其中零次幂表示恒等算子。吸引方程写成
+\begin{align}
+ \rho_m(k)+\sum_{j\in I}\int_{-Q_j}^{Q_j}
+ G_{mj,s}(k-k')\rho_j(k')\,dk'&=m\beta,\\
+ G_{mj,s}&=\sum_{\substack{1\le h\le\min(m,j)\\m+j-2h>0}}
+ P_{(m+j-2h)s/2},\\
+ d_m&=\int_{-Q_m}^{Q_m}\rho_m(k)\,dk.
+ \label{eq:root-attractive}
+\end{align}
+密度为物理解的非负根密度。相应能量为
+\begin{equation}
+ \mathcal E(s,d)=\sum_{m\in I}\int_{-Q_m}^{Q_m}
+ \left(mk^2-\frac{s^2m(m^2-1)}{12}\right)\rho_m(k)\,dk.
+ \label{eq:root-energy}
+\end{equation}
+这些方程的来源是任意自旋吸引费米气体的热力学 Bethe 方程；本文后续证明针对它们所确定的固定人口基态分支。
+
+记方程左端的自伴算子为 \(A\)，源向量为 \(a_m=m\beta\)。完整标号的全线 Fourier 符号满足
+\begin{equation}
+ M(q)=L(q)L(q)^{\mathsf T},\qquad
+ L(q)=(I-qJ)^{-1},\qquad 0\le q\le1,
+ \label{eq:root-coercivity}
+\end{equation}
+这里 \(J\) 为有限下移矩阵。因此全线符号及其活跃标号、区间压缩均有统一正下界，至少为四分之一。固定端点的逆算子存在；本文用到的空间微分、源配对和 Schur 互补均合法。
+
+非负密度和正核给出 \(0\le\rho_m\le m\beta\)。将方程在本区间积分，并以核的全线质量估计，得到
+\begin{equation}
+ \frac{\pi d_m}{m}\le Q_m\le
+ \frac\pi m\sum_{j\in I}\min(m,j)d_j.
+ \label{eq:root-endpoint-bounds}
+\end{equation}
+故固定正活跃人口的端点保持在紧区间内。沿任意趋零序列取端点子列极限。在共同的全线平方可积空间上，令区间投影为 \(\Pi_Q\)，并实现压缩算子为
+\begin{equation}
+ \mathfrak A_s=I-\Pi_Q+\Pi_QM_s\Pi_Q\ge\frac14I.
+ \label{eq:root-common-space}
+\end{equation}
+区间投影及泊松乘子均强收敛，统一强制性遂使逆算子强收敛。在共同紧支撑的源上，密度强收敛到零耦合压缩方程的解；其人口积分也随之收敛。这给出了移动区间所需的同一空间实现。
+
+在一个给定位置，设覆盖该位置的最大活跃标号为 \(m_*\)。极限矩阵的元素为标号的最小值，故其源 \(m\beta\) 的解仅在最大标号处等于 \(\beta\)，其余覆盖分量为零。因此
+\begin{equation}
+ d_m=\frac1\pi
+ \max\left(0,Q_m-\max_{j>m}Q_j\right).
+ \label{eq:root-free-numbers}
+\end{equation}
+上式中空的最大值取零。每个活跃人口严格为正，迫使活跃端点严格嵌套，并唯一确定极限：
+\begin{equation}
+ Q_{m_a}(s)\longrightarrow\bar Q_a=\pi p_a,
+ \qquad \bar Q_1>\cdots>\bar Q_r>0.
+ \label{eq:root-free-endpoints}
+\end{equation}
+后文全部间隔估计只在这一固定严格端点室的紧子集上使用。常数不要求在人口平台合并时保持统一。
+
+\subsection{精确有限块结构}
+对活跃标号，全线协方差可写为有限 Markov 创新表示
+\begin{equation}
+ Y_a=P^{l_a}Y_{a-1}+\eta_a,\qquad
+ \operatorname{Cov}(\eta_a)=C_{l_a}.
+ \label{eq:root-markov}
+\end{equation}
+这只是算子 Gram 分解的记号，不引入额外的概率假设。对前面区间的观测逐次作 Schur 消元，得到
+\begin{align}
+ \mathcal C_a&=C_{l_a}+P^{l_a}W_{a-1}P^{l_a},\\
+ S_a&=\chi_a\mathcal C_a\chi_a,\\
+ W_a&=\mathcal C_a-\mathcal C_a\chi_a S_a^{-1}
+                  \chi_a\mathcal C_a.
+ \label{eq:root-schur}
+\end{align}
+残余协方差的两个变量均支撑在当前区间之外。
+
+\section{严格不等人口的解析拼接}
+\label{sec:strict}
+
+本节给出固定严格端点间隔下的局部算子证明，只构造零点附近的解析芽。
+
+令 \(t=s/2\)，在严格嵌套区间间选取一组固定复管状邻域。取小参数，使所有有限次虚平移都留在相应邻域内。定义
+\begin{equation}
+ (K_tf)(x)=f(x+it)+f(x-it),\qquad
+ C_k(t)f=\int_{-Q_k}^{Q_k}P_t(x-y)f(y)\,dy.
+ \label{eq:root-local-poisson}
+\end{equation}
+后一个算子只在下一个严格较小的复邻域中取值。Cauchy 积分的两个近实轴极点给出真实解析延拓及反射关系
+\begin{equation}
+ C_k(-t)=K_t-C_k(t),\qquad C_k(0)f=f.
+ \label{eq:root-poisson-reflection}
+\end{equation}
+外部双腿
+\begin{equation}
+ E_k(t)=\chi_{k+1}P_t(1-\chi_k)P_t\chi_{k+1}
+ \label{eq:root-even-exterior}
+\end{equation}
+由固定空间间隔给出偶全纯的二阶小量。这里泊松积分的延拓是由留数定义的解析算子，不是把负宽度核在原实积分中机械代入。
+
+为明确上述解析函数空间，可以在固定严格端点附近取
+\[
+ D_j=\{z:\operatorname{dist}(z,[-\bar Q_j,\bar Q_j])
+                   <(\kappa-j+1)\eta\},
+ \qquad X_j=H^\infty(D_j),
+\]
+其中可明确取
+\[
+ \delta_0=\min\{\bar Q_\kappa,\bar Q_1-\bar Q_2,\ldots,
+                         \bar Q_{\kappa-1}-\bar Q_\kappa\},
+ \qquad 0<\eta<\frac{\delta_0}{16\kappa}.
+\]
+当只有一行时，该最小值仅含第一项。端点取
+\(|Q_j-\bar Q_j|<\eta/8\)，且 \(|t|<\eta/8\)。
+因而较小复邻域不会伸到较大区间的端点，对数分支与外部核始终保有固定距离。从第 \(j\) 行到第 \(j+d\) 行出现的至多 \(d\) 次虚平移也都在固定较大邻域内，所有积分路径留在相应定义域中。
+
+对 \(f\in X_j\)，定义在严格内区解析的函数
+\[
+ H_{j,f}(z)
+ =\int_{-Q_j}^{Q_j}\frac{f(y)-f(z)}{z-y}\,dy
+   +f(z)\log\frac{Q_j+z}{Q_j-z}.
+\]
+积分的表观奇点可去；对数取实内区的分支并作局部延拓。Poisson 积分的实际延拓是
+\[
+ C_j(t)f(x)
+ =\frac{f(x+it)+f(x-it)}2
+   +\frac{H_{j,f}(x-it)-H_{j,f}(x+it)}{2\pi i}.
+\]
+对正实参数和实内点它等于原积分；作为
+\(X_j\) 到 \(X_{j+1}\) 的算子，它在参数原点全纯。这同时证明
+\[
+ C_j(-t)=K_t-C_j(t)
+\]
+及所有需要的整数宽度递推。对整数 \(d\geq1\)，若 \(C_{j,d}\) 表示宽度 \(dt\) 的同一内区积分，则
+\[
+ C_{j,d}=U_{d-1}C_j-U_{d-2}.
+\]
+
+外部来源的移位恒等式不涉及任何分布的对角项。具体地，
+\[
+ P_t(x+it-z)+P_t(x-it-z)=P_{2t}(x-z)
+\]
+在 \(x\) 位于严格内区、\(z\) 位于旧外区时是普通有理函数的恒等式。因此，若
+\(R_j=P_tW_{j-1}P_t\) 的旧协方差双侧支撑于旧外区，则
+\[
+ P_t^dR_j=U_dR_j
+\]
+在所用内复邻域中精确成立。这些全线卷积恒等式先对正实参数建立，再按内区解析核作延拓；并不把全线负宽度 Poisson 卷积当作有界算子使用。对于 Schur 核
+\(H_j=R_j(I+R_j)^{-1}\)，先把它写成
+\[
+ H_j=R_j-R_j\chi_j(I+\chi_jR_j\chi_j)^{-1}\chi_jR_j
+\]
+的双变量解析核。夹在两个区间投影中的逆只作用于当前区间；在非实参数处，其含义是当前解析核的 Neumann 逆，不额外假定一个全线解析逆。再对两个变量分别应用相同恒等式，便得到两个 Riccati 递推；这里不把虚平移的形式转置移过端点积分。
+
+外部双腿在这些固定域中具有一致 \(O(t^2)\) 核范数。有限递推于是给出
+\(R_j=O(t^2)\)；缩小参数圆盘后，全部
+\((I+R_j)^{-1}\) 的 Neumann 级数在相应核空间中实际收敛，并与端点参数一起全纯。这补足了反射论证所需的 Banach 空间与半径条件。
+
+
+\subsection{两个 Schur 递推的反射}
+吸引侧和排斥侧分别写成单位对角 Schur 核的修正。记
+\begin{equation}
+ S_k^{\mathrm A}=I+R_k^{\mathrm A},\qquad
+ S_k^{\mathrm R}=I+R_k^{\mathrm R},\qquad
+ H_k^{\epsilon}=R_k^{\epsilon}(I+R_k^{\epsilon})^{-1}.
+ \label{eq:root-strict-pivots}
+\end{equation}
+初始修正为零。吸引侧的全线创新为恒等算子，排斥侧的三对角系统对角分别为 \(I\) 和 \(I+P_t^2\)，邻边为 \(-P_t\)。直接 Schur 消元得到
+\begin{align}
+ R_{k+1}^{\mathrm A}
+ &=E_k+(K_t-C_k)H_k^{\mathrm A}(K_t-C_k)^{\mathsf T},\\
+ R_{k+1}^{\mathrm R}
+ &=E_k+C_kH_k^{\mathrm R}C_k^{\mathsf T}.
+ \label{eq:root-strict-riccati}
+\end{align}
+第一式可由外部残余协方差验证。对内点和旧外区点，二者有固定正间隔，因而可以直接在有理核中计算
+\begin{equation}
+ P_t(x+it-z)+P_t(x-it-z)=P_{2t}(x-z).
+ \label{eq:root-exterior-shift}
+\end{equation}
+这里不穿越对角线，也没有遗漏恒等算子留数。当前修正的每条外部腿均起源于更外面的区间，所以在内复邻域中一次全线泊松卷积等于 \(K_t\) 作用；减去本区间积分后即留下 \(K_t-C_k\)。第二式使用
+\(P_t^2=P_t\chi_kP_t+P_t(1-\chi_k)P_t\)
+及通常三对角 Schur 公式。
+
+全部运算发生在有限组固定嵌套的解析函数空间之间。二阶小量保证逆算子的 Neumann 展开全纯；有限递推没有无限层数损失。由反射式归纳得
+\begin{equation}
+ S_k^{\mathrm A}(-t)=S_k^{\mathrm R}(t).
+ \label{eq:root-pivot-reflection}
+\end{equation}
+
+\subsection{下三角因子和源变换}
+设 Chebyshev 多项式按下式归一化：
+\begin{equation}
+ U_0=1,\quad U_1=K_t,\quad
+ U_{d+1}=K_tU_d-U_{d-1},\qquad U_{-1}=0.
+ \label{eq:root-chebyshev}
+\end{equation}
+令下三角矩阵 \(V\) 的第 \(i,j\) 项为 \(U_{i-j}\)。其逆为
+\begin{equation}
+ T=V^{-1}=I-K_tJ+J^2.
+ \label{eq:root-source-transform}
+\end{equation}
+为验证两个消元因子的关系，只须计算吸引侧第 \(j\) 列的第 \(d\) 个下对角块。外部来源使其满足同一二阶递推，且第一块为
+\(K_t-(K_t-C_j)(S_j^{\mathrm A})^{-1}\)。因此一般项为
+\begin{equation}
+ (L_{\mathrm A})_{j+d,j}
+ =U_d-U_{d-1}(K_t-C_j)(S_j^{\mathrm A})^{-1}.
+ \label{eq:root-attractive-lower}
+\end{equation}
+排斥侧消元因子只有第一个下对角块
+\(-C_j(S_j^{\mathrm R})^{-1}\)。应用反射式即得
+\begin{equation}
+ L_{\mathrm A}(-t)=V L_{\mathrm R}(t).
+ \label{eq:root-lower-reflection}
+\end{equation}
+因而对解析源的前向 Schur 双线性配对，有
+\begin{equation}
+ \mathcal Q_{\mathrm A}(-t;f,g)
+ =\mathcal Q_{\mathrm R}(t;Tf,Tg).
+ \label{eq:root-bilinear-reflection}
+\end{equation}
+这是先变换前向源再逐个配对相同 Schur 核的恒等式；不需要把虚平移的形式转置跨过有限区间积分，从而不遗漏端点项。
+
+对本文所需的三类源，变换可以显式计算：
+\begin{align}
+ T(m\beta)_{m\ge1}&=\beta e_1,\\
+ T\bigl((m-i+1)_+\bigr)_{m\ge1}&=e_i,\\
+ T\left(mx^2-\frac{m(m^2-1)t^2}{3}\right)_{m\ge1}
+ &=x^2e_1.
+ \label{eq:root-three-sources}
+\end{align}
+前两式是常数序列的二阶差分；第三式还使用
+\(K_tx^2=2x^2-2t^2\)。第二类源的吸引侧人口为排斥侧各行所需的累计人口：
+\begin{equation}
+ N_i^{\mathrm A}=\sum_m(m-i+1)_+d_m
+ =\sum_{j\ge i}p_j,
+ \qquad N_i^{(0)}=\frac1\pi\sum_{j\ge i}Q_j.
+ \label{eq:root-repulsive-numbers}
+\end{equation}
+其自由端点 Jacobian 是对角线非零的上三角矩阵。第三类源同时包含吸引束缚项，所以能量也随同一变换拼接。
+
+吸引侧的前向配对、人口与能量在端点和有符号小参数中全纯。自由人口 Jacobian 可逆，通常解析隐函数定理给出固定人口端点的真实收敛解析芽。式 \eqref{eq:root-bilinear-reflection} 与三类源恒等式使这个解析芽在另一侧等于物理排斥分支。下文验证排斥物理端点进入同一隐函数邻域，由此完成两侧解析拼接。
+
+
+\paragraph*{排斥物理解的自由端点。}
+下面给出把局部解析芽识别为排斥物理解的一种直接接口。临时以
+\(i=0,\ldots,\kappa-1\) 编号，其中首行为电荷行，并写
+\[
+ N_i=\sum_{j=i+1}^{\kappa}p_j,\qquad N_\kappa=0,
+ \qquad
+ \mu_i=\chi_i r_i,\qquad \nu_i=(1-\chi_i)r_i.
+\]
+物理 Bethe 分支的粒子与空穴密度非负。自旋行的全线方程为
+\[
+ r_i=P_t(\mu_{i-1}+\mu_{i+1})-P_{2t}\mu_i,
+ \qquad 1\leq i\leq\kappa-1.
+\]
+因此这些行可积，其空穴质量是
+\[
+ H_i=\int\nu_i
+     =N_{i-1}-2N_i+N_{i+1}
+     =p_i-p_{i+1}>0.
+\]
+电荷方程给出 \(Q_0\leq\pi N_0\)，所以电荷粒子测度一致紧。
+
+令
+\[
+ \widehat S_t(\xi)=\frac1{2\cosh(t\xi)},\qquad
+ D_t=P_tS_t.
+\]
+其实际核为
+\[
+ S_t(x)=\frac1{4t\cosh(\pi x/(2t))},
+ \qquad D_t=P_t*S_t.
+\]
+二者为非负卷积核，质量均为二分之一，并在
+\(t\to0\) 时趋于相应的 Dirac 质量。自旋方程等价于
+\[
+ \mu_i+\nu_i
+ =S_t(\mu_{i-1}+\mu_{i+1})+D_t\nu_i.
+\]
+对任意趋零序列抽取各非负测度的模糊极限，并把损失于无穷远的粒子、空穴质量分别记为 \(v_i,w_i\)。近似恒等核的收敛给出
+\[
+ 2v_i+w_i=v_{i-1}+v_{i+1},
+ \qquad v_0=v_\kappa=0.
+\]
+乘以 \(\sin(i\pi/\kappa)\) 后求和，得到
+\[
+ \sum_{i=1}^{\kappa-1}
+ \left[
+ 2\left(1-\cos\frac{\pi}{\kappa}\right)v_i+w_i
+ \right]\sin\frac{i\pi}{\kappa}=0.
+\]
+所有项非负，故全部逃逸质量为零。若任一自旋端点趋于无穷，其正空穴质量便全部逃逸，矛盾。因此全部端点一致有界。
+
+这个步骤所用的压缩下界可以直接证明。令 \(J\) 为
+\(\kappa\) 维下移矩阵，在
+\(L^2(\mathbb R)^\kappa\) 上令 \(\Pi\) 为各行区间的正交投影。全线排斥算子为
+\[
+ \mathcal B_t=(I-P_tJ)(I-P_tJ^{\mathsf T}).
+\]
+由于 \(J^\kappa=0\)、\(\|J\|\leq1\) 且
+\(\|P_t\|_{2\to2}\leq1\)，
+\[
+ (I-P_tJ^{\mathsf T})^{-1}
+ =\sum_{h=0}^{\kappa-1}P_t^h(J^{\mathsf T})^h,
+ \qquad
+ \bigl\|(I-P_tJ^{\mathsf T})^{-1}\bigr\|\leq\kappa.
+\]
+故对任意平方可积向量，
+\[
+ \langle f,\mathcal B_tf\rangle
+ =\|(I-P_tJ^{\mathsf T})f\|_2^2
+ \geq\kappa^{-2}\|f\|_2^2.
+\]
+把压缩实现为共同空间上的算子后，
+\[
+ \mathfrak B_{t,Q}=I-\Pi+\Pi\mathcal B_t\Pi
+ \geq\kappa^{-2}I.
+\]
+源为 \(\beta\chi_0e_0\)，其范数至多
+\(\beta\sqrt{2\pi N_0}\)。因此区间内密度向量满足
+\[
+ \|\mu\|_2\leq\kappa^2\beta\sqrt{2\pi N_0},
+ \qquad
+ Q_i\geq\frac{\pi N_i^2}{\kappa^4N_0}>0.
+\]
+正人口因而排除端点趋零。现在可像吸引侧一样，在共同空间上对区间投影与压缩算子作强极限。具体而言，投影与 Poisson 算子的强收敛以及上述统一逆界，通过
+\[
+ A_n^{-1}-A^{-1}=A_n^{-1}(A-A_n)A^{-1}
+\]
+给出逆的强收敛；源也在平方可积范数中收敛。端点已有共同紧支撑，所以人口积分随密度的强收敛一起收敛。
+
+设一个端点子列的极限仍记为 \(Q_i\)，并令
+\[
+ R_i=\min_{0\leq j\leq i}Q_j.
+\]
+零点三对角方程在给定位置只有与电荷行相连的连续行段有源；若这个行段止于第 \(m\) 行，其解为
+\((m-i+1)\beta\)。因此
+\[
+ \mu_i(x)=\beta\sum_{j=i}^{\kappa-1}
+          \mathbf1_{\{|x|<R_j\}},
+ \qquad
+ N_i=\frac1\pi\sum_{j=i}^{\kappa-1}R_j.
+\]
+于是 \(R_i=\pi p_{i+1}\)。严格人口次序使这些最小值严格递减，迫使
+\[
+ Q_i=R_i=\pi p_{i+1}.
+\]
+任何排斥物理解都进入前述自由端点的隐函数邻域，其局部唯一性便识别了反射构造的解析芽。这个识别不需要另外假设一个全耦合的吸引--排斥算子等价。
+
+
+
+\section{结论与适用范围}
+由固定人口的隐函数与两侧物理解的端点识别，得到定理 \ref{thm:main}。
+在自由端点，吸引侧第 \(j\) 行密度在 \(Q_{j+1}<|x|<Q_j\) 上等于 \(\beta\)，
+其中 \(Q_{\kappa+1}=0\)。将其代入能量公式 \eqref{eq:root-energy}，并对 \(j\) 求和，即得定理中的自由能量密度。
+固定端点间隔是这一论证的必要条件之一。本文不提供密度合并时的一致解析半径，
+也不证明有重复正密度时必然非解析。早期工作稿及复核材料保留于
+\href{https://github.com/HandsomeSteven666/multicomponent-fermi-gas-zero-coupling-analyticity}{配套仓库}；
+数值复核不作为解析证明的前提。
+
+\paragraph*{披露声明。} 使用了 ChatGPT 辅助推导，尚未经过同行评议。
+\renewcommand{\refname}{参考文献}
+small
+\begin{thebibliography}{9}
+\bibitem{takahashi-2} M. Takahashi, Ground State Energy of the One-Dimensional Electron System
+with Short-Range Interaction. I, \emph{Prog.
+Theor. Phys.} \textbf{44} (1970), 348--358.
+\href{https://doi.org/10.1143/PTP.44.348}{doi:10.1143/PTP.44.348}.
+\bibitem{takahashi-a} M. Takahashi, Many-Body Problem of Attractive
+Fermions with Arbitrary Spin in One Dimension, \emph{Prog. Theor. Phys.}
+\textbf{44} (1970), 899--904.
+\href{https://doi.org/10.1143/PTP.44.899}{doi:10.1143/PTP.44.899}.
+\bibitem{guan} X.-W. Guan, Z.-Q. Ma, and B. Wilson, One-dimensional
+multicomponent fermions with delta-function interaction in strong- and
+weak-coupling limits: \(\kappa\)-component Fermi gas, \emph{Phys. Rev. A}
+\textbf{85} (2012), 033633.
+\href{https://doi.org/10.1103/PhysRevA.85.033633}{doi:10.1103/PhysRevA.85.033633}.
+\end{thebibliography}
+\end{document}
